@@ -1,0 +1,439 @@
+{
+  "workflow": "PramaanSetu v3 — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
+  "ranAt": "2026-12-25T07:55:13.590Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "2 of 29 checks are marked for human review: Branch A — Bank Rules & Lien Extraction: has_lien_or_od equals false; Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker equals false."
+    },
+    "rules": [
+      {
+        "id": "b01_rbi",
+        "label": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop) does not equal Succession Cert Mandatory",
+        "status": "pass",
+        "detail": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop) is RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)."
+      },
+      {
+        "id": "b01_lh",
+        "label": "B01b: Legal Heir Cert present for RBI 2025 Simplified no-nominee bank claim does not equal Missing Legal Heir Cert",
+        "status": "pass",
+        "detail": "B01b: Legal Heir Cert present for RBI 2025 Simplified no-nominee bank claim is OK."
+      },
+      {
+        "id": "b02_net",
+        "label": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.) is at least 0",
+        "status": "pass",
+        "detail": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.) is 850,000, at least 0."
+      },
+      {
+        "id": "b02_ln",
+        "label": "Branch A — Bank Rules & Lien Extraction: has_lien_or_od equals false",
+        "status": "flag",
+        "detail": "Branch A — Bank Rules & Lien Extraction: has_lien_or_od is true, not false."
+      },
+      {
+        "id": "b03_lkr",
+        "label": "Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker equals false",
+        "status": "flag",
+        "detail": "Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker is true, not false."
+      },
+      {
+        "id": "b04_df",
+        "label": "B04: 10-Yr RBI DEA Fund (DEAF) Dormancy Route: worked out",
+        "status": "pass",
+        "detail": "B04: 10-Yr RBI DEA Fund (DEAF) Dormancy Route was read: Standard Bank Deposit."
+      },
+      {
+        "id": "r01a_dc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert is true."
+      },
+      {
+        "id": "r01b_wd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc is false."
+      },
+      {
+        "id": "r02a_id",
+        "label": "Read Core Asset Fields (Page 1): asset_id_number was read",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNMAHB00430077."
+      },
+      {
+        "id": "r02b_am",
+        "label": "Read Core Asset Fields (Page 1): claim_amount was read",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 1,200,000."
+      },
+      {
+        "id": "r02c_bl",
+        "label": "Read Core Asset Fields (Page 1): asset_blurred equals false",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): asset_blurred is false."
+      },
+      {
+        "id": "r02d_dd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 05/11/2026."
+      },
+      {
+        "id": "r02e_oc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded is false."
+      },
+      {
+        "id": "r03a_st",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present is true."
+      },
+      {
+        "id": "r03b_sg",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_signed equals true",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_signed is true."
+      },
+      {
+        "id": "r07a_hd",
+        "label": "Read Core Asset Fields (Page 1): holder_name is the same name as Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_name (Madhukar Ganesh Joshi) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Madhukar Ganesh Joshi) are the same name: 100% alike, at least 40%."
+      },
+      {
+        "id": "r07b_dr",
+        "label": "Read Core Asset Fields (Page 1): holder_name matches Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Madhukar Ganesh Joshi."
+      },
+      {
+        "id": "r07c_nm",
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) equals OK",
+        "status": "pass",
+        "detail": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) is OK."
+      },
+      {
+        "id": "r08a_db",
+        "label": "Read Core Asset Fields (Page 1): holder_dob matches Read Death Cert & Legal Heir / Succession Docs: deceased_dob",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 08/09/1948."
+      },
+      {
+        "id": "r08b_ch",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is at least Read Death Cert & Legal Heir / Succession Docs: date_of_death",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 14/11/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (05/11/2026)."
+      },
+      {
+        "id": "r08c_op",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is at least Read Core Asset Fields (Page 1): open_date",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 05/11/2026, at least Read Core Asset Fields (Page 1): open_date (15/07/2014)."
+      },
+      {
+        "id": "r09_min",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob: age at least 18 years",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 12/04/1954: 72 years old, at least 18 years."
+      },
+      {
+        "id": "r10_noc",
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check equals OK",
+        "status": "pass",
+        "detail": "R10: Multi-Heir Co-Heir NOC completeness check is OK."
+      },
+      {
+        "id": "r11a_if",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_ifsc is a valid IFSC code",
+        "status": "pass",
+        "detail": "MAHB0000043 passes the IFSC code checks."
+      },
+      {
+        "id": "r11b_mg",
+        "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) equals Active Bank IFSC",
+        "status": "pass",
+        "detail": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) is Active Bank IFSC."
+      },
+      {
+        "id": "r12a_st",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_status equals ACTIVE",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_status is ACTIVE."
+      },
+      {
+        "id": "r12b_hl",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder is the same name as Read Claimant KYC & Payout Mandate (Page 3): claimant_name",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Anjali Madhukar Joshi) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Anjali Madhukar Joshi) are the same name: 100% alike, at least 80%."
+      },
+      {
+        "id": "r_core_es",
+        "label": "Core Identity & Chronology Escalation Gate (Null-Safe) does not equal Legal Escalation",
+        "status": "pass",
+        "detail": "Core Identity & Chronology Escalation Gate (Null-Safe) is Standard / Maker."
+      },
+      {
+        "id": "act_slp",
+        "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit): worked out",
+        "status": "pass",
+        "detail": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit) was read: CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip."
+      }
+    ],
+    "figures": [
+      {
+        "label": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop)",
+        "value": "RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)"
+      },
+      {
+        "label": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.)",
+        "value": "8,50,000"
+      },
+      {
+        "label": "B04: 10-Yr RBI DEA Fund (DEAF) Dormancy Route",
+        "value": "Standard Bank Deposit"
+      },
+      {
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift)",
+        "value": "OK"
+      },
+      {
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check",
+        "value": "OK"
+      },
+      {
+        "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates)",
+        "value": "Active Bank IFSC"
+      },
+      {
+        "label": "Core Identity & Chronology Escalation Gate (Null-Safe)",
+        "value": "Standard / Maker"
+      },
+      {
+        "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit)",
+        "value": "CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim Dossier (3-4 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "k1",
+      "title": "Classify Asset Institution",
+      "type": "classify",
+      "status": "done",
+      "facts": {
+        "label": "bank_passbook",
+        "labels": [
+          "bank_passbook"
+        ],
+        "reason": "The header identifies it as a Savings Account Passbook from Bank of Maharashtra, and the footer explicitly labels it a 'Bank Passbook'."
+      },
+      "text": "{\"label\": \"bank_passbook\", \"reason\": \"The header identifies it as a Savings Account Passbook from Bank of Maharashtra, and the footer explicitly labels it a 'Bank Passbook'.\"}",
+      "note": "Sorted as bank_passbook.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read Core Asset Fields (Page 1)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "asset_type": "BANK",
+        "institution_name": "Bank of Maharashtra",
+        "holder_name": "Madhukar Ganesh Joshi",
+        "holder_dob": "08/09/1948",
+        "asset_id_number": "SYNMAHB00430077",
+        "open_date": "15/07/2014",
+        "last_txn_date": "20/03/2025",
+        "claim_amount": 1200000,
+        "nominee_status": "REGISTERED",
+        "nominee_name": "Anjali Madhukar Joshi",
+        "asset_blurred": false
+      },
+      "text": "```json\n{\n  \"asset_type\": \"BANK\",\n  \"institution_name\": \"Bank of Maharashtra\",\n  \"holder_name\": \"Madhukar Ganesh Joshi\",\n  \"holder_dob\": \"08/09/1948\",\n  \"asset_id_number\": \"SYN-MAHB-00430077\",\n  \"open_date\": \"15/07/2014\",\n  \"last_txn_date\": \"20/03/2025\",\n  \"claim_amount\": \"1200000\",\n  \"nominee_status\": \"REGISTERED\",\n  \"nominee_name\": \"Anjali Madhukar Joshi\",\n  \"asset_blurred\": false\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e_bank",
+      "title": "Branch A — Bank Rules & Lien Extraction",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "bank_category": "Commercial",
+        "mode_of_operation": "Single",
+        "joint_holder_name": null,
+        "has_lien_or_od": true,
+        "lien_amount": 350000,
+        "has_safe_deposit_locker": true
+      },
+      "text": "```json\n{\n  \"bank_category\": \"Commercial\",\n  \"mode_of_operation\": \"Single\",\n  \"joint_holder_name\": \"\",\n  \"has_lien_or_od\": true,\n  \"lien_amount\": 350000,\n  \"has_safe_deposit_locker\": true\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e_lic",
+      "title": "Branch B — LIC Sec 45, Assignment & Accident Extraction",
+      "type": "extract",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "e_epfo",
+      "title": "Branch C — EPFO Para 61 & UAN Extraction",
+      "type": "extract",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Read Death Cert & Legal Heir / Succession Docs",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_valid_death_cert": true,
+        "deceased_name": "Madhukar Ganesh Joshi",
+        "deceased_dob": "08/09/1948",
+        "date_of_death": "05/11/2026",
+        "death_cert_issue_date": "14/11/2026",
+        "municipal_stamp_present": true,
+        "death_cert_occluded": false,
+        "has_legal_heir_cert": false,
+        "surviving_heirs_count": 0,
+        "co_heir_noc_signed_count": 0,
+        "has_succession_cert": false,
+        "has_guardianship_cert": false,
+        "has_wrong_doc": false
+      },
+      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Madhukar Ganesh Joshi\",\n  \"deceased_dob\": \"08/09/1948\",\n  \"date_of_death\": \"05/11/2026\",\n  \"death_cert_issue_date\": \"14/11/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"surviving_heirs_count\": 0,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e3",
+      "title": "Read Claimant KYC & Payout Mandate (Page 3)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "claimant_name": "Anjali Madhukar Joshi",
+        "claimant_relation": "Wife (Registered Nominee)",
+        "claimant_dob": "12/04/1954",
+        "payout_bank_name": "Bank of Maharashtra",
+        "payout_account_holder": "Anjali Madhukar Joshi",
+        "payout_ifsc": "MAHB0000043",
+        "payout_account_status": "ACTIVE",
+        "claimant_signed": true
+      },
+      "text": "```json\n{\n  \"claimant_name\": \"Anjali Madhukar Joshi\",\n  \"claimant_relation\": \"Wife (Registered Nominee)\",\n  \"claimant_dob\": \"12/04/1954\",\n  \"payout_bank_name\": \"Bank of Maharashtra\",\n  \"payout_account_holder\": \"Anjali Madhukar Joshi\",\n  \"payout_ifsc\": \"MAHB0000043\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c_bank",
+      "title": "Bank Regulatory Checks (RBI 2025, E/S, Lien & Locker)",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "bank_statutory_route": "RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)",
+        "net_bank_payable": 850000,
+        "bank_dormancy_status": "Standard Bank Deposit"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c_lic",
+      "title": "LIC Regulatory Checks (Sec 45 Early Claim, Sec 38 Assignment, FIR & SCWF)",
+      "type": "check",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "c_epfo",
+      "title": "EPFO Regulatory Checks (Para 61 Marriage Rule, UAN KYC & Inoperative)",
+      "type": "check",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "c_core",
+      "title": "Universal Identity, Abstention, Merged-IFSC & Chronology Checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "nominee_name_check": "OK",
+        "co_heir_noc_status": "OK",
+        "merged_ifsc_check": "Active Bank IFSC",
+        "core_escalation": "Standard / Maker",
+        "core_action_guidance": "CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "x1",
+      "title": "Bilingual Citizen & Clerk Action Slip + Affidavit / NOC Drafter",
+      "type": "ask",
+      "status": "done",
+      "facts": {},
+      "text": "**PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP**\n*Source: Bank of Maharashtra – Savings Account Passbook (Term Deposit + Safe Deposit Locker), IFSC MAHB0000043, Account No. SYN‑MAHB‑00430077, Last Customer Transaction 20/03/2025. Flagged as a synthetic test document (footer: \"100% FICTIONAL DATA · NO REAL CITIZEN PII\").*\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n- **Gross amount:** Rs 1,200,000 (Gross Deposit / Closing Balance).\n- **Deductions:** Active Lien / Policy Loan Against FD = Rs 350,000 (RBI 2025 15‑Day Inventory SLA).\n- **Net payable:** **Rs 850,000** (1,200,000 − 350,000).\n- **Statutory route:** File under the **RBI 2025 15‑Day Inventory SLA** (claim within 15 days of last transaction date, 20/03/2025 → 05/04/2025) and, if the FD is encumbered, under the **IRDAI SCWF 25‑yr claim window**; **EPFO Forms 20/10D/5IF** for EPFO‑linked deposits. **Penalty:** Rs 5,000/day if the Safe Deposit Locker (No. LKR‑PNQ‑418) is not cleared within the SLA.\n\n**2. CITIZEN STATUTORY RIGHTS**\n- **RBI 2025 15‑Day SLA:** Claim within 15 days of last transaction (20/03/2025) to recover the Rs 350,000 lien; failure attracts a **Rs 5,000/day penalty**.\n- **IRDAI SCWF 25‑yr window:** Claim the full Rs 1,200,000 within 25 years of the account opening (15/07/2014) for the Term Deposit.\n- **EPFO Forms 20/10D/5IF:** Mandatory for EPFO‑linked deposits to claim the deposit.\n- **Right to a named claimant:** The registered nominee (Anjali Madhukar Joshi) is the statutory claimant; the claim must be made in her name.\n\n**3. ACTION CHECKLIST**\n- [ ] **Fix the name drift:** Primary holder is printed as \"Madhukar Ganesh Joshi\" but the registered nominee is \"Anjali Madhukar Joshi\" — confirm the correct claimant name and file under the nominee's name.\n- [ ] **Fix the lien:** The Rs 350,000 lien is active; obtain the lienholder's release/affidavit and file within the 15‑day SLA.\n- [ ] **Fix the locker:** The Safe Deposit Locker (No. LKR‑PNQ‑418) is linked; clear it within 15 days to avoid the Rs 5,000/day penalty.\n- [ ] **Fix the Co‑Heir NOC:** The joint‑holder field is \"N/A (Single Holder)\" — no co‑heir NOC is required; no action needed.\n- [ ] **Fix the death/legacy:** No death certificate or legal heir document is present — file within the 25‑yr SCWF window if the claim is being made on behalf of a deceased holder.\n- [ ] **Fix the signature:** The Branch Manager signature line is unsigned; obtain the manager's signature and date (22/12/2026) before submission.\n\n**4. READY-TO-PRINT LEGAL DRAFT**\n- **No affidavit/NOC draft required.** The account is a *Single* holder with no co‑heir, so no One‑and‑Same‑Person Joint Affidavit or Co‑Heir NOC is needed. (If a name drift or missing Co‑Heir NOC had been flagged, the draft below would have been pre‑filled with the exact names and account/policy/UAN number.)\n\n*Note: This is a pre‑submission audit of a synthetic test document. All figures, dates, and names are as printed; verify against the original before filing.*",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Maker — Branch / CSC Claim Clerk",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "Legal, Early-Claim & Fraud Escalation Checker",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}

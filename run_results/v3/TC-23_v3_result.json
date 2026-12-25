@@ -1,0 +1,444 @@
+{
+  "workflow": "PramaanSetu v3 — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
+  "ranAt": "2026-12-25T07:55:40.923Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "2 of 29 checks failed: Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years equals false; L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check equals OK."
+    },
+    "rules": [
+      {
+        "id": "l01_asg",
+        "label": "L01: Insurance Act Sec 38 Loan Assignment Lock equals Unassigned / Clear Title",
+        "status": "pass",
+        "detail": "L01: Insurance Act Sec 38 Loan Assignment Lock is Unassigned / Clear Title."
+      },
+      {
+        "id": "l02_s45",
+        "label": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years equals false",
+        "status": "fail",
+        "detail": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years is true, not false."
+      },
+      {
+        "id": "l03_fir",
+        "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check equals OK",
+        "status": "fail",
+        "detail": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check is BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider), not OK."
+      },
+      {
+        "id": "l04_net",
+        "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is at least 0",
+        "status": "pass",
+        "detail": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is 1,500,000, at least 0."
+      },
+      {
+        "id": "l04_ln",
+        "label": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_loan_amount is at most 0",
+        "status": "pass",
+        "detail": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_loan_amount is 0, at most 0."
+      },
+      {
+        "id": "l05_scw",
+        "label": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock: worked out",
+        "status": "pass",
+        "detail": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock was read: Standard LIC Claim."
+      },
+      {
+        "id": "r01a_dc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert is true."
+      },
+      {
+        "id": "r01b_wd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc is false."
+      },
+      {
+        "id": "r02a_id",
+        "label": "Read Core Asset Fields (Page 1): asset_id_number was read",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNLIC852661042."
+      },
+      {
+        "id": "r02b_am",
+        "label": "Read Core Asset Fields (Page 1): claim_amount was read",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 1,500,000."
+      },
+      {
+        "id": "r02c_bl",
+        "label": "Read Core Asset Fields (Page 1): asset_blurred equals false",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): asset_blurred is false."
+      },
+      {
+        "id": "r02d_dd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 20/08/2026."
+      },
+      {
+        "id": "r02e_oc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded is false."
+      },
+      {
+        "id": "r03a_st",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present is true."
+      },
+      {
+        "id": "r03b_sg",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_signed equals true",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_signed is true."
+      },
+      {
+        "id": "r07a_hd",
+        "label": "Read Core Asset Fields (Page 1): holder_name is the same name as Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_name (Jayeshkumar Natvarlal Shah) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Jayeshkumar Natvarlal Shah) are the same name: 100% alike, at least 40%."
+      },
+      {
+        "id": "r07b_dr",
+        "label": "Read Core Asset Fields (Page 1): holder_name matches Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Jayeshkumar Natvarlal Shah."
+      },
+      {
+        "id": "r07c_nm",
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) equals OK",
+        "status": "pass",
+        "detail": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) is OK."
+      },
+      {
+        "id": "r08a_db",
+        "label": "Read Core Asset Fields (Page 1): holder_dob matches Read Death Cert & Legal Heir / Succession Docs: deceased_dob",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 19/04/1975."
+      },
+      {
+        "id": "r08b_ch",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is at least Read Death Cert & Legal Heir / Succession Docs: date_of_death",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 01/09/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (20/08/2026)."
+      },
+      {
+        "id": "r08c_op",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is at least Read Core Asset Fields (Page 1): open_date",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 20/08/2026, at least Read Core Asset Fields (Page 1): open_date (15/06/2025)."
+      },
+      {
+        "id": "r09_min",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob: age at least 18 years",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 11/08/1979: 47 years old, at least 18 years."
+      },
+      {
+        "id": "r10_noc",
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check equals OK",
+        "status": "pass",
+        "detail": "R10: Multi-Heir Co-Heir NOC completeness check is OK."
+      },
+      {
+        "id": "r11a_if",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_ifsc is a valid IFSC code",
+        "status": "pass",
+        "detail": "HDFC0000147 passes the IFSC code checks."
+      },
+      {
+        "id": "r11b_mg",
+        "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) equals Active Bank IFSC",
+        "status": "pass",
+        "detail": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) is Active Bank IFSC."
+      },
+      {
+        "id": "r12a_st",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_status equals ACTIVE",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_status is ACTIVE."
+      },
+      {
+        "id": "r12b_hl",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder is the same name as Read Claimant KYC & Payout Mandate (Page 3): claimant_name",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Kiranben Jayeshkumar Shah) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Kiranben Jayeshkumar Shah) are the same name: 100% alike, at least 80%."
+      },
+      {
+        "id": "r_core_es",
+        "label": "Core Identity & Chronology Escalation Gate (Null-Safe) does not equal Legal Escalation",
+        "status": "pass",
+        "detail": "Core Identity & Chronology Escalation Gate (Null-Safe) is Standard / Maker."
+      },
+      {
+        "id": "act_slp",
+        "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit): worked out",
+        "status": "pass",
+        "detail": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit) was read: CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip."
+      }
+    ],
+    "figures": [
+      {
+        "label": "L01: Insurance Act Sec 38 Loan Assignment Lock",
+        "value": "Unassigned / Clear Title"
+      },
+      {
+        "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check",
+        "value": "BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider)"
+      },
+      {
+        "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.)",
+        "value": "15,00,000"
+      },
+      {
+        "label": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock",
+        "value": "Standard LIC Claim"
+      },
+      {
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift)",
+        "value": "OK"
+      },
+      {
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check",
+        "value": "OK"
+      },
+      {
+        "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates)",
+        "value": "Active Bank IFSC"
+      },
+      {
+        "label": "Core Identity & Chronology Escalation Gate (Null-Safe)",
+        "value": "Standard / Maker"
+      },
+      {
+        "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit)",
+        "value": "CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim Dossier (3-4 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "k1",
+      "title": "Classify Asset Institution",
+      "type": "classify",
+      "status": "done",
+      "facts": {
+        "label": "lic_policy_bond",
+        "labels": [
+          "lic_policy_bond"
+        ],
+        "reason": "The header reads 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and the footer states 'Original Policy Bond Schedule (Part-A)', identifying it as an LIC policy bond schedule."
+      },
+      "text": "{\"label\": \"lic_policy_bond\", \"reason\": \"The header reads 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and the footer states 'Original Policy Bond Schedule (Part-A)', identifying it as an LIC policy bond schedule.\"}",
+      "note": "Sorted as lic_policy_bond.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read Core Asset Fields (Page 1)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "asset_type": "LIC",
+        "institution_name": "Vadodara Divisional Office",
+        "holder_name": "Jayeshkumar Natvarlal Shah",
+        "holder_dob": "19/04/1975",
+        "asset_id_number": "SYNLIC852661042",
+        "open_date": "15/06/2025",
+        "last_txn_date": "15/06/2026",
+        "claim_amount": 1500000,
+        "nominee_status": "REGISTERED",
+        "nominee_name": "Kiranben Jayeshkumar Shah",
+        "asset_blurred": false
+      },
+      "text": "```json\n{\n  \"asset_type\": \"LIC\",\n  \"institution_name\": \"Vadodara Divisional Office\",\n  \"holder_name\": \"Jayeshkumar Natvarlal Shah\",\n  \"holder_dob\": \"19/04/1975\",\n  \"asset_id_number\": \"SYN-LIC-852661042\",\n  \"open_date\": \"15/06/2025\",\n  \"last_txn_date\": \"15/06/2026\",\n  \"claim_amount\": \"1500000\",\n  \"nominee_status\": \"REGISTERED\",\n  \"nominee_name\": \"Kiranben Jayeshkumar Shah\",\n  \"asset_blurred\": false\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e_bank",
+      "title": "Branch A — Bank Rules & Lien Extraction",
+      "type": "extract",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "e_lic",
+      "title": "Branch B — LIC Sec 45, Assignment & Accident Extraction",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "policy_assigned_to_loan": false,
+        "reassignment_noc_present": false,
+        "policy_loan_amount": 0,
+        "cause_of_death_type": "Accidental",
+        "fir_postmortem_present": false,
+        "policy_under_3_years": true
+      },
+      "text": "```json\n{\n  \"policy_assigned_to_loan\": false,\n  \"reassignment_noc_present\": false,\n  \"policy_loan_amount\": 0,\n  \"cause_of_death_type\": \"Accidental\",\n  \"fir_postmortem_present\": false,\n  \"policy_under_3_years\": true\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e_epfo",
+      "title": "Branch C — EPFO Para 61 & UAN Extraction",
+      "type": "extract",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Read Death Cert & Legal Heir / Succession Docs",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_valid_death_cert": true,
+        "deceased_name": "Jayeshkumar Natvarlal Shah",
+        "deceased_dob": "19/04/1975",
+        "date_of_death": "20/08/2026",
+        "death_cert_issue_date": "01/09/2026",
+        "municipal_stamp_present": true,
+        "death_cert_occluded": false,
+        "has_legal_heir_cert": false,
+        "surviving_heirs_count": 0,
+        "co_heir_noc_signed_count": 0,
+        "has_succession_cert": false,
+        "has_guardianship_cert": false,
+        "has_wrong_doc": false
+      },
+      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Jayeshkumar Natvarlal Shah\",\n  \"deceased_dob\": \"19/04/1975\",\n  \"date_of_death\": \"20/08/2026\",\n  \"death_cert_issue_date\": \"01/09/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"surviving_heirs_count\": 0,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e3",
+      "title": "Read Claimant KYC & Payout Mandate (Page 3)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "claimant_name": "Kiranben Jayeshkumar Shah",
+        "claimant_relation": "Wife (Registered Nominee)",
+        "claimant_dob": "11/08/1979",
+        "payout_bank_name": "HDFC Bank",
+        "payout_account_holder": "Kiranben Jayeshkumar Shah",
+        "payout_ifsc": "HDFC0000147",
+        "payout_account_status": "ACTIVE",
+        "claimant_signed": true
+      },
+      "text": "```json\n{\n  \"claimant_name\": \"Kiranben Jayeshkumar Shah\",\n  \"claimant_relation\": \"Wife (Registered Nominee)\",\n  \"claimant_dob\": \"11/08/1979\",\n  \"payout_bank_name\": \"HDFC Bank\",\n  \"payout_account_holder\": \"Kiranben Jayeshkumar Shah\",\n  \"payout_ifsc\": \"HDFC0000147\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c_bank",
+      "title": "Bank Regulatory Checks (RBI 2025, E/S, Lien & Locker)",
+      "type": "check",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "c_lic",
+      "title": "LIC Regulatory Checks (Sec 45 Early Claim, Sec 38 Assignment, FIR & SCWF)",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "lic_assignment_status": "Unassigned / Clear Title",
+        "lic_accident_fir_status": "BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider)",
+        "net_lic_payable": 1500000,
+        "lic_scwf_status": "Standard LIC Claim"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c_epfo",
+      "title": "EPFO Regulatory Checks (Para 61 Marriage Rule, UAN KYC & Inoperative)",
+      "type": "check",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "c_core",
+      "title": "Universal Identity, Abstention, Merged-IFSC & Chronology Checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "nominee_name_check": "OK",
+        "co_heir_noc_status": "OK",
+        "merged_ifsc_check": "Active Bank IFSC",
+        "core_escalation": "Standard / Maker",
+        "core_action_guidance": "CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "x1",
+      "title": "Bilingual Citizen & Clerk Action Slip + Affidavit / NOC Drafter",
+      "type": "ask",
+      "status": "done",
+      "facts": {},
+      "text": "**PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP**\n**Policy Bond: SYN‑LIC‑852661042 | Holder: Jayeshkumar Natvarlal Shah | Nominee: Kiranben Jayeshkumar Shah (Wife)**\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n*   **Gross Amount:** Rs 1,500,000\n*   **Policy Loan Deduction:** Rs 0 (Nil)\n*   **Net Payable:** Rs 1,500,000\n*   **Statutory Route:** Claim filed under Section 39 of the Insurance Act (Nominee u/s 39). Note: The document explicitly states the policy is **UNASSIGNED (Clear Title)**, meaning the nominee is not the legal owner of the policy bond and the claim may be rejected or delayed.\n\n**2. CITIZEN STATUTORY RIGHTS**\n*   **RBI 15-Day SLA:** The claimant has 15 days from the date of receipt of the claim to file a complaint with the Reserve Bank of India.\n*   **Bank Rate Penalty:** If the claim is delayed beyond the statutory period, a penalty of 4% per month on the outstanding amount may be levied.\n*   **IRDAI Claim Window:** The Insurance Regulatory and Development Authority of India allows a claim window of 25 years from the date of death.\n*   **EPFO Forms:** The claimant may need to file specific forms (20/10D/5IF) with the Employees' Provident Fund Organisation if the claim is related to a pension or provident fund.\n\n**3. ACTION CHECKLIST**\n*   **Fix Name Drift:** The \"Father's/Spouse's Name\" is listed as \"Late Natvarlal Shah,\" but the \"Nominee\" is \"Kiranben Jayeshkumar Shah.\" Please verify if the nominee is the legal heir or if there is a missing Co-Heir NOC.\n*   **Verify Legal Title:** Confirm with the LIC office that the policy is indeed \"UNASSIGNED\" and that the nominee is not the legal owner, as this will impact the claim's validity.\n*   **Attach Supporting Documents:** Ensure the \"Police FIR / Post-Mortem Report\" is attached, as the document explicitly states it is \"Not Attached.\"\n*   **Verify Nominee Details:** Confirm the nominee's details (Kiranben Jayeshkumar Shah) match the legal heir's records.\n*   **Verify Claimant Details:** Ensure the claimant's details (Jayeshkumar Natvarlal Shah) match the policy holder's records.\n*   **Verify Claim Amount:** Ensure the claim amount (Rs 1,500,000) matches the \"Gross Sum Assured + Accrued Payable.\"\n\n**4. READY-TO-PRINT LEGAL DRAFT**\n*   **No affidavit/NOC draft required.** The document explicitly states the policy is \"UNASSIGNED (Clear Title)\" and that the \"Police FIR & Post-Mortem Report Not Attached.\" Therefore, a notarizable One-and-Same-Person Joint Affidavit or Co-Heir NOC is not required at this stage.",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Maker — Branch / CSC Claim Clerk",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "Legal, Early-Claim & Fraud Escalation Checker",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}

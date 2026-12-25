@@ -1,0 +1,937 @@
+{
+  "id": "pramaansetuv3",
+  "name": "PramaanSetu v3 — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim Dossier (3-4 pages)",
+      "type": "document",
+      "expected": "Indian unclaimed wealth and legal-heir claim dossier (Bank Passbook, LIC Policy Bond, or EPFO Passbook + Municipal Death Cert + Claimant KYC & Cheque + optional Legal Heir/Succession Cert)",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Claim Dossier PDF",
+      "after": []
+    },
+    {
+      "id": "k1",
+      "title": "Classify Asset Institution",
+      "type": "classify",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "labels": [
+        "bank_passbook",
+        "lic_policy_bond",
+        "epfo_passbook"
+      ],
+      "descriptions": [
+        "Indian commercial or cooperative bank savings/FD passbook or deposit statement",
+        "Life Insurance Corporation of India (LIC) policy schedule or bond",
+        "EPFO Employees Provident Fund member passbook or UAN statement"
+      ],
+      "when": null,
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "Read Core Asset Fields (Page 1)",
+      "after": [
+        "k1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "asset_type",
+          "kind": "str",
+          "hint": "Reply with exactly one word: BANK, LIC, or EPFO"
+        },
+        {
+          "key": "institution_name",
+          "kind": "str",
+          "hint": "Bank name, LIC divisional office, or EPFO regional office"
+        },
+        {
+          "key": "holder_name",
+          "kind": "str",
+          "hint": "Primary Account Holder / Life Assured / EPFO Member name in English, without Late/Shri/Smt. Leave empty if blurred"
+        },
+        {
+          "key": "holder_dob",
+          "kind": "date",
+          "hint": "Date of Birth of Primary Holder / Life Assured / Member (DD/MM/YYYY)"
+        },
+        {
+          "key": "asset_id_number",
+          "kind": "code",
+          "hint": "Account Number, Policy Number, or UAN exactly as printed. IMPORTANT: if heavily blurred or unreadable, leave empty — NEVER guess"
+        },
+        {
+          "key": "open_date",
+          "kind": "date",
+          "hint": "Account Opening Date, Policy Date of Commencement, or Date of Joining (DD/MM/YYYY)"
+        },
+        {
+          "key": "last_txn_date",
+          "kind": "date",
+          "hint": "Last Customer Transaction Date, Maturity/Last Premium/Unclaimed Date, or Last Contribution Date (DD/MM/YYYY)"
+        },
+        {
+          "key": "claim_amount",
+          "kind": "money",
+          "hint": "Gross Deposit / Closing Balance, Gross Sum Assured Payable, or Total PF Balance in Rs. IMPORTANT: if heavily blurred or unreadable, leave empty — NEVER guess"
+        },
+        {
+          "key": "nominee_status",
+          "kind": "str",
+          "hint": "Reply with exactly one of: REGISTERED, BLANK, or CROSSED_OUT (use BLANK if left blank / not registered / Form-2 not filed; use CROSSED_OUT if struck through)"
+        },
+        {
+          "key": "nominee_name",
+          "kind": "str",
+          "hint": "Registered nominee name in English ONLY if nominee_status is REGISTERED; leave empty if BLANK or CROSSED_OUT"
+        },
+        {
+          "key": "asset_blurred",
+          "kind": "bool",
+          "hint": "true if Account Number, Policy Number, or Claim Amount is heavily blurred or unreadable; otherwise false"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e_bank",
+      "title": "Branch A — Bank Rules & Lien Extraction",
+      "after": [
+        "k1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "bank_category",
+          "kind": "str",
+          "hint": "Commercial or Cooperative (reply Cooperative if Co-operative / Co-op Bank)"
+        },
+        {
+          "key": "mode_of_operation",
+          "kind": "str",
+          "hint": "Exact Mode of Operation printed: Single, Either or Survivor, Former or Survivor, or Joint"
+        },
+        {
+          "key": "joint_holder_name",
+          "kind": "str",
+          "hint": "Joint Account Holder name if listed; leave empty if Single Holder / N/A"
+        },
+        {
+          "key": "has_lien_or_od",
+          "kind": "bool",
+          "hint": "true if an Active Lien / OD / Loan Against FD is printed on the passbook; false if NONE or not mentioned"
+        },
+        {
+          "key": "lien_amount",
+          "kind": "money",
+          "hint": "Active Lien / OD amount in Rs. Output 0 if NONE or no lien mentioned"
+        },
+        {
+          "key": "has_safe_deposit_locker",
+          "kind": "bool",
+          "hint": "true if a Safe Deposit Locker is linked to this account; false if NO or not mentioned"
+        }
+      ],
+      "when": {
+        "block": "k1",
+        "field": "label",
+        "op": "equals",
+        "value": "bank_passbook"
+      }
+    },
+    {
+      "id": "e_lic",
+      "title": "Branch B — LIC Sec 45, Assignment & Accident Extraction",
+      "after": [
+        "k1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "policy_assigned_to_loan",
+          "kind": "bool",
+          "hint": "true if Policy Assignment Status says ASSIGNED to a bank/housing finance lender; false if UNASSIGNED or not mentioned"
+        },
+        {
+          "key": "reassignment_noc_present",
+          "kind": "bool",
+          "hint": "true ONLY if a Re-Assignment / Loan Closure NOC from the assignee bank is explicitly stated as attached; otherwise false"
+        },
+        {
+          "key": "policy_loan_amount",
+          "kind": "money",
+          "hint": "Outstanding Policy Loan amount in Rs. Output 0 if Nil / Rs. 0 / not mentioned"
+        },
+        {
+          "key": "cause_of_death_type",
+          "kind": "str",
+          "hint": "Reply with one word: Natural, Accidental, or Unnatural (default Natural if not stated)"
+        },
+        {
+          "key": "fir_postmortem_present",
+          "kind": "bool",
+          "hint": "true if Police FIR & Post-Mortem Report are attached OR if death is Natural/N/A; false if Accidental death and FIR/Post-Mortem is NOT attached"
+        },
+        {
+          "key": "policy_under_3_years",
+          "kind": "bool",
+          "hint": "true if Date of Commencement (Policy Issue Date) is in 2024, 2025, or 2026 (within 3 years of death — Section 45 Early Claim); false if issued 2023 or earlier"
+        }
+      ],
+      "when": {
+        "block": "k1",
+        "field": "label",
+        "op": "equals",
+        "value": "lic_policy_bond"
+      }
+    },
+    {
+      "id": "e_epfo",
+      "title": "Branch C — EPFO Para 61 & UAN Extraction",
+      "after": [
+        "k1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "aadhaar_uan_seeded",
+          "kind": "bool",
+          "hint": "false ONLY if explicitly marked NOT SEEDED; otherwise true"
+        },
+        {
+          "key": "eps_service_years",
+          "kind": "num",
+          "hint": "Total EPS-95 service years if printed (or estimate years since Date of Joining)"
+        },
+        {
+          "key": "nominee_relation",
+          "kind": "str",
+          "hint": "Relation of Form-2 Nominee on Record (e.g. Wife, Spouse, Son, Daughter, Brother, Mother)"
+        },
+        {
+          "key": "nominated_before_marriage",
+          "kind": "bool",
+          "hint": "true ONLY if the record explicitly notes the nominee was nominated BEFORE marriage and the member subsequently married; otherwise false"
+        }
+      ],
+      "when": {
+        "block": "k1",
+        "field": "label",
+        "op": "equals",
+        "value": "epfo_passbook"
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Read Death Cert & Legal Heir / Succession Docs",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "list",
+        "list": "2, 4"
+      },
+      "fields": [
+        {
+          "key": "has_valid_death_cert",
+          "kind": "bool",
+          "hint": "true ONLY if an official Municipal Death Certificate (CRS Form 6) is present. Reply false if only a Hospital Discharge Summary / Slip is uploaded"
+        },
+        {
+          "key": "deceased_name",
+          "kind": "str",
+          "hint": "Name of Deceased from Death Certificate in English, without Late/Shri/Smt"
+        },
+        {
+          "key": "deceased_dob",
+          "kind": "date",
+          "hint": "Date of Birth of Deceased from Death Certificate (DD/MM/YYYY)"
+        },
+        {
+          "key": "date_of_death",
+          "kind": "date",
+          "hint": "Date of Death from Death Certificate (DD/MM/YYYY). IMPORTANT: if covered/occluded by a rubber stamp or blurred so digits are uncertain, leave empty — NEVER guess"
+        },
+        {
+          "key": "death_cert_issue_date",
+          "kind": "date",
+          "hint": "Date of Issue printed on the Death Certificate (DD/MM/YYYY)"
+        },
+        {
+          "key": "municipal_stamp_present",
+          "kind": "bool",
+          "hint": "true if an official circular Municipal Registrar seal/stamp is present on the Death Certificate; false if missing or says NO MUNICIPAL SEAL"
+        },
+        {
+          "key": "death_cert_occluded",
+          "kind": "bool",
+          "hint": "true if a circular rubber stamp directly overlaps/obscures the Date of Death making it blurred or uncertain; otherwise false"
+        },
+        {
+          "key": "has_legal_heir_cert",
+          "kind": "bool",
+          "hint": "true if an official Legal Heir Certificate (Tehsildar / Revenue Dept / Warishan) is present"
+        },
+        {
+          "key": "surviving_heirs_count",
+          "kind": "num",
+          "hint": "Total count of surviving legal heirs listed in the Legal Heir Certificate table (0 if no Legal Heir Certificate is present)"
+        },
+        {
+          "key": "co_heir_noc_signed_count",
+          "kind": "num",
+          "hint": "Number of non-claiming surviving co-heirs who signed a Co-Heir NOC / Disclaimer Letter (0 if no NOC attached)"
+        },
+        {
+          "key": "has_succession_cert",
+          "kind": "bool",
+          "hint": "true if a Civil Court Succession Certificate under Indian Succession Act 1925 is included"
+        },
+        {
+          "key": "has_guardianship_cert",
+          "kind": "bool",
+          "hint": "true if a Guardianship Certificate for a minor beneficiary is included; otherwise false"
+        },
+        {
+          "key": "has_wrong_doc",
+          "kind": "bool",
+          "hint": "false if all pages are valid claim documents. Reply true ONLY if an irrelevant/wrong document such as a Hospital Discharge Summary or Monthly Electricity Bill is included"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e3",
+      "title": "Read Claimant KYC & Payout Mandate (Page 3)",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "list",
+        "list": "3"
+      },
+      "fields": [
+        {
+          "key": "claimant_name",
+          "kind": "str",
+          "hint": "Claimant Full Name printed on the KYC card in English"
+        },
+        {
+          "key": "claimant_relation",
+          "kind": "str",
+          "hint": "Relation to deceased on KYC card"
+        },
+        {
+          "key": "claimant_dob",
+          "kind": "date",
+          "hint": "Date of Birth of Claimant on the KYC card (DD/MM/YYYY)"
+        },
+        {
+          "key": "payout_bank_name",
+          "kind": "str",
+          "hint": "Bank name printed at the top of the Cancelled Cheque"
+        },
+        {
+          "key": "payout_account_holder",
+          "kind": "str",
+          "hint": "Payee / Account Holder Name printed on the Cancelled Cheque"
+        },
+        {
+          "key": "payout_ifsc",
+          "kind": "code",
+          "hint": "11-character IFS CODE printed on the Cancelled Cheque, uppercase with no spaces. CRITICAL: the 5th character of EVERY Indian IFSC is ALWAYS the digit zero '0', NEVER the letter 'O' (e.g. BARB0NAVRAN, BARB0CONNAU)"
+        },
+        {
+          "key": "payout_account_status",
+          "kind": "str",
+          "hint": "Account status printed on the cheque section: ACTIVE or CLOSED"
+        },
+        {
+          "key": "claimant_signed",
+          "kind": "bool",
+          "hint": "true if there is a handwritten signature above Claimant Signature; false if blank or says UNSIGNED"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c_bank",
+      "title": "Bank Regulatory Checks (RBI 2025, E/S, Lien & Locker)",
+      "after": [
+        "e1",
+        "e_bank",
+        "e2",
+        "e3"
+      ],
+      "type": "check",
+      "when": {
+        "block": "k1",
+        "field": "label",
+        "op": "equals",
+        "value": "bank_passbook"
+      },
+      "rules": [
+        {
+          "id": "b01_rbi",
+          "field": "",
+          "op": "not_equals",
+          "value": "Succession Cert Mandatory",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e_bank.mode_of_operation, \"Either or Survivor\", \"Survivor\"), \"RBI 2025 Either-or-Survivor Fast-Track (No Succession Cert Even >15L, 15-Day SLA)\", if(e1.nominee_status == \"REGISTERED\", \"RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)\", if((e_bank.bank_category == \"Cooperative\" && e1.claim_amount <= 500000) || (e_bank.bank_category != \"Cooperative\" && e1.claim_amount <= 1500000), if(e2.has_legal_heir_cert == true || e2.has_succession_cert == true, \"RBI 2025 Simplified <=15L/5L (No Succession Cert, 15-Day SLA)\", \"Missing Legal Heir Cert\"), if(e2.has_succession_cert == true, \"RBI 2025 High-Value (Succession Cert Verified, 15-Day SLA)\", \"Succession Cert Mandatory\"))))",
+          "key": "bank_statutory_route",
+          "label": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop)"
+        },
+        {
+          "id": "b01_lh",
+          "field": "",
+          "op": "not_equals",
+          "value": "Missing Legal Heir Cert",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(not(has(e_bank.mode_of_operation, \"Either or Survivor\", \"Survivor\")) && e1.nominee_status != \"REGISTERED\" && ((e_bank.bank_category == \"Cooperative\" && e1.claim_amount <= 500000) || (e_bank.bank_category != \"Cooperative\" && e1.claim_amount <= 1500000)) && not(e2.has_legal_heir_cert == true || e2.has_succession_cert == true), \"Missing Legal Heir Cert\", \"OK\")",
+          "label": "B01b: Legal Heir Cert present for RBI 2025 Simplified no-nominee bank claim"
+        },
+        {
+          "id": "b02_net",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "e1.claim_amount - e_bank.lien_amount",
+          "key": "net_bank_payable",
+          "label": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.)"
+        },
+        {
+          "id": "b02_ln",
+          "field": "e_bank.has_lien_or_od",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "B02b: No Active OD / Lien against FD (if flagged: settle Net Payable after recovery)"
+        },
+        {
+          "id": "b03_lkr",
+          "field": "e_bank.has_safe_deposit_locker",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "B03: Safe Deposit Locker Linked (RBI 2025: 15-Day Locker Inventory SLA or Rs 5,000/day penalty)"
+        },
+        {
+          "id": "b04_df",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e1.last_txn_date < \"22/12/2016\", \"RBI DEAF (>10 Yrs Dormant — Eligible for 5-7.5% Bank Recovery Incentive)\", \"Standard Bank Deposit\")",
+          "key": "bank_dormancy_status",
+          "label": "B04: 10-Yr RBI DEA Fund (DEAF) Dormancy Route"
+        }
+      ]
+    },
+    {
+      "id": "c_lic",
+      "title": "LIC Regulatory Checks (Sec 45 Early Claim, Sec 38 Assignment, FIR & SCWF)",
+      "after": [
+        "e1",
+        "e_lic",
+        "e2"
+      ],
+      "type": "check",
+      "when": {
+        "block": "k1",
+        "field": "label",
+        "op": "equals",
+        "value": "lic_policy_bond"
+      },
+      "rules": [
+        {
+          "id": "l01_asg",
+          "field": "",
+          "op": "equals",
+          "value": "Unassigned / Clear Title",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e_lic.policy_assigned_to_loan == true && not(e_lic.reassignment_noc_present == true), \"BLOCKED: Policy Assigned to Loan Bank (Sec 38) — Re-Assignment NOC Mandatory\", \"Unassigned / Clear Title\")",
+          "key": "lic_assignment_status",
+          "label": "L01: Insurance Act Sec 38 Loan Assignment Lock"
+        },
+        {
+          "id": "l02_s45",
+          "field": "e_lic.policy_under_3_years",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "L02: Insurance Act Sec 45 Early Death Claim (<3 Yrs) — Mandatory Early-Claim Investigation (Form 3816)"
+        },
+        {
+          "id": "l03_fir",
+          "field": "",
+          "op": "equals",
+          "value": "OK",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e_lic.cause_of_death_type, \"Accidental\", \"Unnatural\") && not(e_lic.fir_postmortem_present == true), \"BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider)\", \"OK\")",
+          "key": "lic_accident_fir_status",
+          "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check"
+        },
+        {
+          "id": "l04_net",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "e1.claim_amount - e_lic.policy_loan_amount",
+          "key": "net_lic_payable",
+          "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.)"
+        },
+        {
+          "id": "l04_ln",
+          "field": "e_lic.policy_loan_amount",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "L04b: Outstanding Policy Loan Deduction Check"
+        },
+        {
+          "id": "l05_scw",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e1.last_txn_date < \"22/12/2016\", \"IRDAI SCWF (>10 Yrs Unclaimed — Claimable for 25 Yrs Post-Transfer)\", \"Standard LIC Claim\")",
+          "key": "lic_scwf_status",
+          "label": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock"
+        }
+      ]
+    },
+    {
+      "id": "c_epfo",
+      "title": "EPFO Regulatory Checks (Para 61 Marriage Rule, UAN KYC & Inoperative)",
+      "after": [
+        "e1",
+        "e_epfo",
+        "e2"
+      ],
+      "type": "check",
+      "when": {
+        "block": "k1",
+        "field": "label",
+        "op": "equals",
+        "value": "epfo_passbook"
+      },
+      "rules": [
+        {
+          "id": "p01_p61",
+          "field": "",
+          "op": "equals",
+          "value": "Valid Nomination",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e_epfo.nominated_before_marriage == true && not(has(e_epfo.nominee_relation, \"Wife\", \"Spouse\", \"Husband\", \"Son\", \"Daughter\")), \"BLOCKED: EPF Scheme Para 61 — Marriage Invalidated Pre-Marriage Non-Family Nominee (Widow/Children Hold Statutory Priority)\", \"Valid Nomination\")",
+          "key": "epfo_para61_status",
+          "label": "P01: EPF Scheme Para 61 Post-Marriage Nominee Invalidation Guard"
+        },
+        {
+          "id": "p02_uan",
+          "field": "e_epfo.aadhaar_uan_seeded",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "P02: Aadhaar-UAN Seeded (if false: Offline Regional Office + Bank Manager/Gazetted Attestation)"
+        },
+        {
+          "id": "p03_inp",
+          "field": "",
+          "op": "not_equals",
+          "value": "EPFO Inoperative >=36m (Regional Office Offline Scrutiny)",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e1.last_txn_date < \"22/12/2023\", \"EPFO Inoperative >=36m (Regional Office Offline Scrutiny)\", \"Active EPFO Account\")",
+          "key": "epfo_dormancy_status",
+          "label": "P03: 36-Month EPFO Inoperative Account Rule"
+        },
+        {
+          "id": "p04_eps",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e_epfo.eps_service_years >= 1, \"Eligible: Form 20 (PF) + Form 10D (Monthly Widow/Orphan Pension) + Form 5IF (EDLI up to Rs 7L)\", \"Form 20 (PF) + Form 5IF (EDLI)\")",
+          "key": "epfo_composite_forms",
+          "label": "P04: EPFO Composite Death Benefit Eligibility"
+        }
+      ]
+    },
+    {
+      "id": "c_core",
+      "title": "Universal Identity, Abstention, Merged-IFSC & Chronology Checks",
+      "after": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "type": "check",
+      "when": null,
+      "rules": [
+        {
+          "id": "r01a_dc",
+          "field": "e2.has_valid_death_cert",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R01: Official Municipal Death Certificate (CRS Form 6) present"
+        },
+        {
+          "id": "r01b_wd",
+          "field": "e2.has_wrong_doc",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R01: No wrong/irrelevant document (hospital slip / electricity bill) uploaded"
+        },
+        {
+          "id": "r02a_id",
+          "field": "e1.asset_id_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R02: Account / Policy / UAN Number clearly legible (Patram Abstention guard)"
+        },
+        {
+          "id": "r02b_am",
+          "field": "e1.claim_amount",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R02: Claim Amount clearly legible (Patram Abstention guard)"
+        },
+        {
+          "id": "r02c_bl",
+          "field": "e1.asset_blurred",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R02: No heavy blur on Asset Proof critical fields"
+        },
+        {
+          "id": "r02d_dd",
+          "field": "e2.date_of_death",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R02: Date of Death clearly legible (Patram Abstention guard)"
+        },
+        {
+          "id": "r02e_oc",
+          "field": "e2.death_cert_occluded",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R02: No circular rubber stamp obscuring Date of Death"
+        },
+        {
+          "id": "r03a_st",
+          "field": "e2.municipal_stamp_present",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R03: Municipal Registrar seal present on Death Certificate"
+        },
+        {
+          "id": "r03b_sg",
+          "field": "e3.claimant_signed",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R03: Claimant signature present on claim declaration"
+        },
+        {
+          "id": "r07a_hd",
+          "field": "e1.holder_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "40",
+          "other": "e2.deceased_name",
+          "severity": "fail",
+          "label": "R07-Tier3: Deceased identity sanity check (catches unrelated-person fraud)"
+        },
+        {
+          "id": "r07b_dr",
+          "field": "e1.holder_name",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.deceased_name",
+          "severity": "flag",
+          "label": "R07-Tier2: Exact Deceased Name match (if flagged: One-and-Same-Person Affidavit)"
+        },
+        {
+          "id": "r07c_nm",
+          "field": "",
+          "op": "equals",
+          "value": "OK",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e1.nominee_status != \"REGISTERED\", \"OK\", if(e1.nominee_name == e3.claimant_name, \"OK\", \"Nominee Name Drift -> One-and-Same-Person Affidavit\"))",
+          "key": "nominee_name_check",
+          "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift)"
+        },
+        {
+          "id": "r08a_db",
+          "field": "e1.holder_dob",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.deceased_dob",
+          "severity": "fail",
+          "label": "R08: Deceased DOB matches between Asset Proof and Death Certificate"
+        },
+        {
+          "id": "r08b_ch",
+          "field": "e2.death_cert_issue_date",
+          "op": "at_least",
+          "value": "",
+          "value2": "",
+          "other": "e2.date_of_death",
+          "severity": "fail",
+          "label": "R08: Chronology guard — Death Cert Issue Date >= Date of Death"
+        },
+        {
+          "id": "r08c_op",
+          "field": "e2.date_of_death",
+          "op": "at_least",
+          "value": "",
+          "value2": "",
+          "other": "e1.open_date",
+          "severity": "fail",
+          "label": "R08: Chronology guard — Date of Death >= Account/Policy Opening Date"
+        },
+        {
+          "id": "r09_min",
+          "field": "e3.claimant_dob",
+          "op": "age_at_least",
+          "value": "18",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R09: Claimant is 18+ adult (if minor <18: Guardianship Certificate mandatory)"
+        },
+        {
+          "id": "r10_noc",
+          "field": "",
+          "op": "equals",
+          "value": "OK",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e1.nominee_status != \"REGISTERED\" && e2.has_legal_heir_cert == true && e2.surviving_heirs_count > 1 && e2.co_heir_noc_signed_count < e2.surviving_heirs_count - 1, \"Missing Co-Heir NOC\", \"OK\")",
+          "key": "co_heir_noc_status",
+          "label": "R10: Multi-Heir Co-Heir NOC completeness check"
+        },
+        {
+          "id": "r11a_if",
+          "field": "e3.payout_ifsc",
+          "op": "valid",
+          "value": "ifsc",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R11: Valid 11-character RBI IFSC format"
+        },
+        {
+          "id": "r11b_mg",
+          "field": "",
+          "op": "equals",
+          "value": "Active Bank IFSC",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(has(mid(e3.payout_ifsc, 1, 4), \"SYNB\", \"ORBC\", \"UTBI\", \"ALLA\", \"CORP\", \"ANDB\", \"VIJB\", \"BKDN\", \"SBBJ\", \"SBHY\", \"SBMY\", \"SBPB\", \"SBTR\"), \"Defunct Merged PSU Bank IFSC — Update Before NEFT\", \"Active Bank IFSC\")",
+          "key": "merged_ifsc_check",
+          "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates)"
+        },
+        {
+          "id": "r12a_st",
+          "field": "e3.payout_account_status",
+          "op": "equals",
+          "value": "ACTIVE",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "label": "R12: Payout bank account status is ACTIVE"
+        },
+        {
+          "id": "r12b_hl",
+          "field": "e3.payout_account_holder",
+          "op": "name_match",
+          "value": "",
+          "value2": "80",
+          "other": "e3.claimant_name",
+          "severity": "flag",
+          "label": "R12: Payout cheque holder matches Claimant KYC"
+        },
+        {
+          "id": "r_core_es",
+          "field": "",
+          "op": "not_equals",
+          "value": "Legal Escalation",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e2.has_valid_death_cert == false || e2.death_cert_occluded == true, \"Maker / Abstention\", if(e1.holder_dob != e2.deceased_dob || e2.death_cert_issue_date < e2.date_of_death, \"Legal Escalation\", \"Standard / Maker\"))",
+          "key": "core_escalation",
+          "label": "Core Identity & Chronology Escalation Gate (Null-Safe)"
+        },
+        {
+          "id": "act_slp",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e2.has_valid_death_cert == false || e2.has_wrong_doc == true, \"ACTION: Missing/Wrong Document — Upload Valid Municipal Death Cert (CRS Form 6) / Legal Heir Proof\", if(e1.asset_blurred == true || e2.death_cert_occluded == true, \"ACTION: Patram Abstention — Blurred or Stamp-Occluded Field Requires Maker Confirmation Against Original\", if(e1.holder_dob != e2.deceased_dob || e2.death_cert_issue_date < e2.date_of_death, \"BLOCKED: Hard Identity/DOB or Tampered Chronology Fraud — Escalate to Legal Checker\", if(e3.claimant_dob > \"22/12/2008\" && not(e2.has_guardianship_cert == true), \"ACTION: Minor Beneficiary (<18) — Attach Court / Natural Guardianship Certificate\", if(has(mid(e3.payout_ifsc, 1, 4), \"SYNB\", \"ORBC\", \"UTBI\", \"ALLA\", \"CORP\", \"ANDB\", \"VIJB\", \"BKDN\", \"SBBJ\", \"SBHY\", \"SBMY\", \"SBPB\", \"SBTR\"), \"ACTION: Update Defunct Merged-Bank IFSC Before NEFT Payout\", if(e3.payout_account_status != \"ACTIVE\", \"ACTION: Closed Payout Bank Account — Provide Active Claimant Cancelled Cheque\", if(e1.nominee_status != \"REGISTERED\" && e2.has_legal_heir_cert == true && e2.surviving_heirs_count > 1 && e2.co_heir_noc_signed_count < e2.surviving_heirs_count - 1, \"ACTION: Collect Signed Co-Heir NOC from Remaining Surviving Heirs\", if(e1.holder_name != e2.deceased_name || (e1.nominee_status == \"REGISTERED\" && e1.nominee_name != e3.claimant_name), \"ACTION: Attach Notarized One-and-Same-Person Joint Affidavit\", \"CORE CHECKS CLEAR — Review Institution Branch Route & Citizen Action Slip\"))))))))",
+          "key": "core_action_guidance",
+          "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit)"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "title": "Bilingual Citizen & Clerk Action Slip + Affidavit / NOC Drafter",
+      "type": "ask",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "prompt": "Using ONLY the extracted fields and deterministic Check verdicts from the earlier blocks (never invent facts, amounts, or dates), produce a concise, empathetic PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP with 4 short sections:\n1. VERDICT, STATUTORY ROUTE & NET PAYABLE (state gross amount, any FD lien / policy loan deduction, and net payable).\n2. CITIZEN STATUTORY RIGHTS (mention RBI 2025 15-day SLA / Bank Rate+4% penalty, Rs 5,000/day locker penalty if applicable, IRDAI SCWF 25-yr claim window, or EPFO Forms 20/10D/5IF).\n3. ACTION CHECKLIST (in English + 2-line Hindi summary for senior citizens) listing every flagged or rejected issue.\n4. READY-TO-PRINT LEGAL DRAFT (ONLY if a fixable name drift or missing Co-Heir NOC was flagged: pre-fill a 3-line notarizable One-and-Same-Person Joint Affidavit or Co-Heir NOC using the exact names and account/policy/UAN number; otherwise state 'No affidavit/NOC draft required').",
+      "useEarlier": true,
+      "when": null,
+      "after": [
+        "c_core",
+        "c_bank",
+        "c_lic",
+        "c_epfo"
+      ]
+    },
+    {
+      "id": "r1",
+      "title": "Maker — Branch / CSC Claim Clerk",
+      "after": [
+        "x1"
+      ],
+      "type": "review",
+      "instruction": "Maker Clerk: Verify any flagged fixable items (FD lien deduction, Safe Deposit Locker 15-day inventory SLA, honorific/initials name drift -> One-and-Same-Person Affidavit, defunct merged PSU IFSC, minor Guardianship Cert, missing Co-Heir NOC, or Patram Abstention on blurred/occluded fields — edit corrected value to re-run all checks). Under RBI 2025 Directions, do NOT demand a Court Succession Certificate for Either-or-Survivor joint holders, registered nominees, or no-nominee claims <= Rs 15L (Commercial) / <= Rs 5L (Cooperative).",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "Legal, Early-Claim & Fraud Escalation Checker",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "Legal / Compliance Checker: Escalated due to a statutory hard-stop — RBI 2025 high-value claim (> Rs 15L Comm / > Rs 5L Coop) without Succession Cert, LIC Sec 38 Loan Assignment Lock, LIC Sec 45 Early Death Claim (<3 yrs) / missing Accidental FIR, EPFO Para 61 Post-Marriage Nominee Invalidation, or hard DOB/chronology fraud. Review legal evidence or issue written deficiency memo.",
+      "editable": true,
+      "when": {
+        "block": "r1",
+        "field": "outcome",
+        "op": "not_equals",
+        "value": "reject"
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Cross-check dormant bank accounts via RBI UDGAM / Core Banking System (CBS) and enforce the mandatory 15-day RBI 2025 settlement SLA (Bank Rate + 4% p.a. deposit penalty; Rs 5,000/day Safe Deposit Locker inventory penalty)",
+    "Validate live payout IFSC against RBI IFSC Master and auto-map defunct merged PSU bank branches (Syndicate -> Canara, OBC/UBI -> PNB, Allahabad -> Indian Bank, Corp/Andhra -> Union Bank, Vijaya/Dena -> BoB)",
+    "Pull verified CRS Death Certificate and Claimant KYC directly from DigiLocker to prevent photocopy tampering and verify LIC Section 38 assignment / EPFO Aadhaar-UAN seeding live",
+    "Auto-prefill official Bank Claim Form, LIC Form 3783/3816, or EPFO Composite Forms 20/10D/5IF plus notarized One-and-Same-Person Affidavit / Co-Heir NOC PDFs",
+    "Track the 15-day statutory SLA countdown and auto-generate an RBI CMS Ombudsman / EPFiGMS / IRDAI Bima Bharosa escalation on Day 16 if unpaid"
+  ]
+}

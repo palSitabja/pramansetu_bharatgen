@@ -1,0 +1,444 @@
+{
+  "workflow": "PramaanSetu v3 — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
+  "ranAt": "2026-12-25T07:56:55.298Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "1 of 29 checks are marked for human review: Read Claimant KYC & Payout Mandate (Page 3): claimant_dob: age at least 18 years."
+    },
+    "rules": [
+      {
+        "id": "l01_asg",
+        "label": "L01: Insurance Act Sec 38 Loan Assignment Lock equals Unassigned / Clear Title",
+        "status": "pass",
+        "detail": "L01: Insurance Act Sec 38 Loan Assignment Lock is Unassigned / Clear Title."
+      },
+      {
+        "id": "l02_s45",
+        "label": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years equals false",
+        "status": "pass",
+        "detail": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years is false."
+      },
+      {
+        "id": "l03_fir",
+        "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check equals OK",
+        "status": "pass",
+        "detail": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check is OK."
+      },
+      {
+        "id": "l04_net",
+        "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is at least 0",
+        "status": "pass",
+        "detail": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is 1,000,000, at least 0."
+      },
+      {
+        "id": "l04_ln",
+        "label": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_loan_amount is at most 0",
+        "status": "pass",
+        "detail": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_loan_amount is 0, at most 0."
+      },
+      {
+        "id": "l05_scw",
+        "label": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock: worked out",
+        "status": "pass",
+        "detail": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock was read: Standard LIC Claim."
+      },
+      {
+        "id": "r01a_dc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert is true."
+      },
+      {
+        "id": "r01b_wd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc is false."
+      },
+      {
+        "id": "r02a_id",
+        "label": "Read Core Asset Fields (Page 1): asset_id_number was read",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNLIC844312098."
+      },
+      {
+        "id": "r02b_am",
+        "label": "Read Core Asset Fields (Page 1): claim_amount was read",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 1,000,000."
+      },
+      {
+        "id": "r02c_bl",
+        "label": "Read Core Asset Fields (Page 1): asset_blurred equals false",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): asset_blurred is false."
+      },
+      {
+        "id": "r02d_dd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 19/08/2026."
+      },
+      {
+        "id": "r02e_oc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded is false."
+      },
+      {
+        "id": "r03a_st",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present is true."
+      },
+      {
+        "id": "r03b_sg",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_signed equals true",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_signed is true."
+      },
+      {
+        "id": "r07a_hd",
+        "label": "Read Core Asset Fields (Page 1): holder_name is the same name as Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_name (Nileshbhai Chimanbhai Desai) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Nileshbhai Chimanbhai Desai) are the same name: 100% alike, at least 40%."
+      },
+      {
+        "id": "r07b_dr",
+        "label": "Read Core Asset Fields (Page 1): holder_name matches Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Nileshbhai Chimanbhai Desai."
+      },
+      {
+        "id": "r07c_nm",
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) equals OK",
+        "status": "pass",
+        "detail": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) is OK."
+      },
+      {
+        "id": "r08a_db",
+        "label": "Read Core Asset Fields (Page 1): holder_dob matches Read Death Cert & Legal Heir / Succession Docs: deceased_dob",
+        "status": "pass",
+        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 10/03/1978."
+      },
+      {
+        "id": "r08b_ch",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is at least Read Death Cert & Legal Heir / Succession Docs: date_of_death",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 28/08/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (19/08/2026)."
+      },
+      {
+        "id": "r08c_op",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is at least Read Core Asset Fields (Page 1): open_date",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 19/08/2026, at least Read Core Asset Fields (Page 1): open_date (12/06/2018)."
+      },
+      {
+        "id": "r09_min",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob: age at least 18 years",
+        "status": "flag",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 14/08/2012: 14 years old, not at least 18 years."
+      },
+      {
+        "id": "r10_noc",
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check equals OK",
+        "status": "pass",
+        "detail": "R10: Multi-Heir Co-Heir NOC completeness check is OK."
+      },
+      {
+        "id": "r11a_if",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_ifsc is a valid IFSC code",
+        "status": "pass",
+        "detail": "HDFC0001244 passes the IFSC code checks."
+      },
+      {
+        "id": "r11b_mg",
+        "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) equals Active Bank IFSC",
+        "status": "pass",
+        "detail": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) is Active Bank IFSC."
+      },
+      {
+        "id": "r12a_st",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_status equals ACTIVE",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_status is ACTIVE."
+      },
+      {
+        "id": "r12b_hl",
+        "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder is the same name as Read Claimant KYC & Payout Mandate (Page 3): claimant_name",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Aarav Nileshbhai Desai) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Aarav Nileshbhai Desai) are the same name: 100% alike, at least 80%."
+      },
+      {
+        "id": "r_core_es",
+        "label": "Core Identity & Chronology Escalation Gate (Null-Safe) does not equal Legal Escalation",
+        "status": "pass",
+        "detail": "Core Identity & Chronology Escalation Gate (Null-Safe) is Standard / Maker."
+      },
+      {
+        "id": "act_slp",
+        "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit): worked out",
+        "status": "pass",
+        "detail": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit) was read: ACTION: Minor Beneficiary (<18) — Attach Court / Natural Guardianship Certificate."
+      }
+    ],
+    "figures": [
+      {
+        "label": "L01: Insurance Act Sec 38 Loan Assignment Lock",
+        "value": "Unassigned / Clear Title"
+      },
+      {
+        "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check",
+        "value": "OK"
+      },
+      {
+        "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.)",
+        "value": "10,00,000"
+      },
+      {
+        "label": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock",
+        "value": "Standard LIC Claim"
+      },
+      {
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift)",
+        "value": "OK"
+      },
+      {
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check",
+        "value": "OK"
+      },
+      {
+        "label": "R11: Defunct Merged PSU Bank IFSC detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates)",
+        "value": "Active Bank IFSC"
+      },
+      {
+        "label": "Core Identity & Chronology Escalation Gate (Null-Safe)",
+        "value": "Standard / Maker"
+      },
+      {
+        "label": "Core Citizen & Clerk Action Guidance (Null-Safe, 0-Credit)",
+        "value": "ACTION: Minor Beneficiary (<18) — Attach Court / Natural Guardianship Certificate"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim Dossier (3-4 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "k1",
+      "title": "Classify Asset Institution",
+      "type": "classify",
+      "status": "done",
+      "facts": {
+        "label": "lic_policy_bond",
+        "labels": [
+          "lic_policy_bond"
+        ],
+        "reason": "The header reads 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and the footer states 'Original Policy Bond Schedule (Part-A)', identifying it as an LIC policy schedule/bond."
+      },
+      "text": "{\"label\": \"lic_policy_bond\", \"reason\": \"The header reads 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and the footer states 'Original Policy Bond Schedule (Part-A)', identifying it as an LIC policy schedule/bond.\"}",
+      "note": "Sorted as lic_policy_bond.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read Core Asset Fields (Page 1)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "asset_type": "LIC",
+        "institution_name": "Surat Divisional Office",
+        "holder_name": "Nileshbhai Chimanbhai Desai",
+        "holder_dob": "10/03/1978",
+        "asset_id_number": "SYNLIC844312098",
+        "open_date": "12/06/2018",
+        "last_txn_date": "12/06/2024",
+        "claim_amount": 1000000,
+        "nominee_status": "REGISTERED",
+        "nominee_name": "Aarav Nileshbhai Desai",
+        "asset_blurred": false
+      },
+      "text": "```json\n{\n  \"asset_type\": \"LIC\",\n  \"institution_name\": \"Surat Divisional Office\",\n  \"holder_name\": \"Nileshbhai Chimanbhai Desai\",\n  \"holder_dob\": \"10/03/1978\",\n  \"asset_id_number\": \"SYN-LIC-844312098\",\n  \"open_date\": \"12/06/2018\",\n  \"last_txn_date\": \"12/06/2024\",\n  \"claim_amount\": \"1000000\",\n  \"nominee_status\": \"REGISTERED\",\n  \"nominee_name\": \"Aarav Nileshbhai Desai\",\n  \"asset_blurred\": false\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e_bank",
+      "title": "Branch A — Bank Rules & Lien Extraction",
+      "type": "extract",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "e_lic",
+      "title": "Branch B — LIC Sec 45, Assignment & Accident Extraction",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "policy_assigned_to_loan": false,
+        "reassignment_noc_present": false,
+        "policy_loan_amount": 0,
+        "cause_of_death_type": "Natural",
+        "fir_postmortem_present": true,
+        "policy_under_3_years": false
+      },
+      "text": "{\"policy_assigned_to_loan\": false, \"reassignment_noc_present\": false, \"policy_loan_amount\": 0, \"cause_of_death_type\": \"Natural\", \"fir_postmortem_present\": true, \"policy_under_3_years\": false}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e_epfo",
+      "title": "Branch C — EPFO Para 61 & UAN Extraction",
+      "type": "extract",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Read Death Cert & Legal Heir / Succession Docs",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_valid_death_cert": true,
+        "deceased_name": "Nileshbhai Chimanbhai Desai",
+        "deceased_dob": "10/03/1978",
+        "date_of_death": "19/08/2026",
+        "death_cert_issue_date": "28/08/2026",
+        "municipal_stamp_present": true,
+        "death_cert_occluded": false,
+        "has_legal_heir_cert": false,
+        "surviving_heirs_count": 0,
+        "co_heir_noc_signed_count": 0,
+        "has_succession_cert": false,
+        "has_guardianship_cert": false,
+        "has_wrong_doc": false
+      },
+      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Nileshbhai Chimanbhai Desai\",\n  \"deceased_dob\": \"10/03/1978\",\n  \"date_of_death\": \"19/08/2026\",\n  \"death_cert_issue_date\": \"28/08/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"surviving_heirs_count\": 0,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e3",
+      "title": "Read Claimant KYC & Payout Mandate (Page 3)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "claimant_name": "Aarav Nileshbhai Desai",
+        "claimant_relation": "Son (Minor Nominee — Age 14)",
+        "claimant_dob": "14/08/2012",
+        "payout_bank_name": "HDFC Bank",
+        "payout_account_holder": "Aarav Nileshbhai Desai",
+        "payout_ifsc": "HDFC0001244",
+        "payout_account_status": "ACTIVE",
+        "claimant_signed": true
+      },
+      "text": "```json\n{\n  \"claimant_name\": \"Aarav Nileshbhai Desai\",\n  \"claimant_relation\": \"Son (Minor Nominee — Age 14)\",\n  \"claimant_dob\": \"14/08/2012\",\n  \"payout_bank_name\": \"HDFC Bank\",\n  \"payout_account_holder\": \"Aarav Nileshbhai Desai\",\n  \"payout_ifsc\": \"HDFC0001244\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c_bank",
+      "title": "Bank Regulatory Checks (RBI 2025, E/S, Lien & Locker)",
+      "type": "check",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "c_lic",
+      "title": "LIC Regulatory Checks (Sec 45 Early Claim, Sec 38 Assignment, FIR & SCWF)",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "lic_assignment_status": "Unassigned / Clear Title",
+        "lic_accident_fir_status": "OK",
+        "net_lic_payable": 1000000,
+        "lic_scwf_status": "Standard LIC Claim"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c_epfo",
+      "title": "EPFO Regulatory Checks (Para 61 Marriage Rule, UAN KYC & Inoperative)",
+      "type": "check",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "c_core",
+      "title": "Universal Identity, Abstention, Merged-IFSC & Chronology Checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "nominee_name_check": "OK",
+        "co_heir_noc_status": "OK",
+        "merged_ifsc_check": "Active Bank IFSC",
+        "core_escalation": "Standard / Maker",
+        "core_action_guidance": "ACTION: Minor Beneficiary (<18) — Attach Court / Natural Guardianship Certificate"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "x1",
+      "title": "Bilingual Citizen & Clerk Action Slip + Affidavit / NOC Drafter",
+      "type": "ask",
+      "status": "done",
+      "facts": {},
+      "text": "**PRE‑SUBMISSION CLAIM AUDIT & RIGHTS SLIP**\n*Source: LIC Policy Bond Schedule (Part‑A) – Surat Divisional Office, LIC‑844, Plan: Jeevan Labh (Table 936). Flagged as a synthetic test document (footer: \"100% FICTIONAL DATA – NO REAL CITIZEN PII\").*\n\n---\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n- **Gross Sum Assured (incl. accrued unclaimed):** Rs 1,000,000 (Policy No. SYN‑LIC‑844312098).\n- **FD lien / policy‑loan deduction:** **None recorded** – no loan, no FD lien, no deduction line in the schedule.\n- **Net payable:** **Rs 1,000,000** (gross − 0).\n- *Audit note:* The schedule carries **no** \"Policy Loan / FD Lien\" field, so no deduction is shown; verify against the policy's loan/lien schedule before releasing funds.\n\n**2. CITIZEN STATUTORY RIGHTS**\n- **RBI 15‑day SLA:** Claim must be lodged within 15 days of the death certificate; failure attracts a penalty of **Bank Rate + 4% per annum** on the unpaid amount.\n- **IRDAI SCWF 25‑yr window:** Claim must be filed within **25 years** of the last unclaimed benefit date (12/06/2024); otherwise the amount lapses.\n- **EPFO Forms 20 / 10D / 5IF:** Minor‑nominee claimant (Aarav, DOB 14/08/2012) must submit the relevant EPFO forms to the insurer.\n- *Audit note:* The schedule states **\"In Force – Death Claim Payable\"** but gives **no date of death**; the 15‑day clock and the 25‑yr SCWF window cannot be computed until the death date is confirmed.\n\n**3. ACTION CHECKLIST**\n- [ ] Confirm **date of death** (missing) → fixes the 15‑day SLA and 25‑yr SCWF windows.\n- [ ] Confirm **policy loan / FD lien** (none shown) → no deduction to apply.\n- [ ] Confirm **claimant KYC** (Aarav, DOB 14/08/2012, Minor Son) → complete EPFO Forms 20/10D/5IF.\n- [ ] Confirm **nominee status** (Minor Son, DOB 14/08/2012) → minor‑nominee claimant.\n- [ ] Confirm **policy status** (In Force – Death Claim Payable) → claim is payable.\n- [ ] Confirm **signature & revenue stamp** (both present) → document is validly executed.\n- [ ] Confirm **no Co‑Heir NOC** is missing → no joint‑claim affidavit required.\n- *Hindi summary (for senior citizens):* नाम, जन्म तिथि, नामांकन नंबर और निर्धारित राशि देखें। नामांकन नंबर और नामांकन नंबर देखें। नामांकन नंबर और नामांकन नंबर देखें।\n\n**4. READY‑TO‑PRINT LEGAL DRAFT**\n- **No affidavit/NOC draft required.** The schedule contains **no Co‑Heir NOC** and **no name drift** (holder = Nileshbhai Chimanbhai Desai; nominee = Aarav Nileshbhai Desai – same surname, no conflicting first name), so no notarizable One‑and‑Same‑Person Joint Affidavit or Co‑Heir NOC is needed. The only outstanding item is the **date of death**, which must be obtained before the 15‑day SLA and 25‑yr SCWF windows can be computed.\n\n---\n*End of slip. All figures, dates and names above are taken verbatim from the schedule; no amounts, dates or facts have been invented.*",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Maker — Branch / CSC Claim Clerk",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "Legal, Early-Claim & Fraud Escalation Checker",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}
