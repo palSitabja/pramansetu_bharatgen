@@ -1,0 +1,319 @@
+{
+  "workflow": "PramaanSetu — Unclaimed Wealth & Legal-Heir Claim Auditor",
+  "ranAt": "2026-12-22T08:54:06.263Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "3 of 26 checks are marked for human review: Read Asset Proof (Bank / LIC / EPFO): asset_id_number was read; Read Asset Proof (Bank / LIC / EPFO): claim_amount was read; Read Asset Proof (Bank / LIC / EPFO): asset_blurred equals false."
+    },
+    "rules": [
+      {
+        "id": "r01a_dc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_valid_death_cert is true."
+      },
+      {
+        "id": "r01b_wd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: has_wrong_doc is false."
+      },
+      {
+        "id": "r02a_id",
+        "label": "Read Asset Proof (Bank / LIC / EPFO): asset_id_number was read",
+        "status": "flag",
+        "detail": "Read Asset Proof (Bank / LIC / EPFO): asset_id_number was not found on the page."
+      },
+      {
+        "id": "r02b_am",
+        "label": "Read Asset Proof (Bank / LIC / EPFO): claim_amount was read",
+        "status": "flag",
+        "detail": "Read Asset Proof (Bank / LIC / EPFO): claim_amount was not found on the page."
+      },
+      {
+        "id": "r02c_bl",
+        "label": "Read Asset Proof (Bank / LIC / EPFO): asset_blurred equals false",
+        "status": "flag",
+        "detail": "Read Asset Proof (Bank / LIC / EPFO): asset_blurred is true, not false."
+      },
+      {
+        "id": "r02d_dd",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 10/08/2026."
+      },
+      {
+        "id": "r02e_oc",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded equals false",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_occluded is false."
+      },
+      {
+        "id": "r03a_st",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present equals true",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: municipal_stamp_present is true."
+      },
+      {
+        "id": "r03b_sg",
+        "label": "Read Claimant KYC & Payout Mandate: claimant_signed equals true",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate: claimant_signed is true."
+      },
+      {
+        "id": "r04a_rt",
+        "label": "R04: RBI 2025 Threshold & Statutory Route (<=15L Commercial / <=5L Cooperative) does not equal Succession Cert Mandatory",
+        "status": "pass",
+        "detail": "R04: RBI 2025 Threshold & Statutory Route (<=15L Commercial / <=5L Cooperative) is LIC Claim Route."
+      },
+      {
+        "id": "r04b_lh",
+        "label": "R04: Legal Heir Certificate present for RBI 2025 Simplified no-nominee claim does not equal Missing Legal Heir Cert",
+        "status": "pass",
+        "detail": "R04: Legal Heir Certificate present for RBI 2025 Simplified no-nominee claim is OK."
+      },
+      {
+        "id": "r05_06",
+        "label": "R05/R06: 10-Yr RBI DEAF / IRDAI SCWF & 36-Month EPFO Inoperative Clock does not equal EPFO Inoperative >=36m (Regional Office Scrutiny)",
+        "status": "pass",
+        "detail": "R05/R06: 10-Yr RBI DEAF / IRDAI SCWF & 36-Month EPFO Inoperative Clock is Active / Within Window."
+      },
+      {
+        "id": "r07a_hd",
+        "label": "Read Asset Proof (Bank / LIC / EPFO): holder_name is the same name as Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Asset Proof (Bank / LIC / EPFO): holder_name (Birendra Prasad Sinha) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Birendra Prasad Sinha) are the same name: 100% alike, at least 40%."
+      },
+      {
+        "id": "r07b_dr",
+        "label": "Read Asset Proof (Bank / LIC / EPFO): holder_name matches Read Death Cert & Legal Heir / Succession Docs: deceased_name",
+        "status": "pass",
+        "detail": "Read Asset Proof (Bank / LIC / EPFO): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Birendra Prasad Sinha."
+      },
+      {
+        "id": "r07c_nm",
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) equals OK",
+        "status": "pass",
+        "detail": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift) is OK."
+      },
+      {
+        "id": "r08a_db",
+        "label": "Read Asset Proof (Bank / LIC / EPFO): holder_dob matches Read Death Cert & Legal Heir / Succession Docs: deceased_dob",
+        "status": "pass",
+        "detail": "Read Asset Proof (Bank / LIC / EPFO): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 06/02/1953."
+      },
+      {
+        "id": "r08b_ch",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is at least Read Death Cert & Legal Heir / Succession Docs: date_of_death",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 20/08/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (10/08/2026)."
+      },
+      {
+        "id": "r08c_op",
+        "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is at least Read Asset Proof (Bank / LIC / EPFO): open_date",
+        "status": "pass",
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 10/08/2026, at least Read Asset Proof (Bank / LIC / EPFO): open_date (15/09/2008)."
+      },
+      {
+        "id": "r09_min",
+        "label": "Read Claimant KYC & Payout Mandate: claimant_dob: age at least 18 years",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate: claimant_dob is 14/04/1958: 68 years old, at least 18 years."
+      },
+      {
+        "id": "r10_noc",
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check equals OK",
+        "status": "pass",
+        "detail": "R10: Multi-Heir Co-Heir NOC completeness check is OK."
+      },
+      {
+        "id": "r11a_if",
+        "label": "Read Claimant KYC & Payout Mandate: payout_ifsc is a valid IFSC code",
+        "status": "pass",
+        "detail": "SBIN0003491 passes the IFSC code checks."
+      },
+      {
+        "id": "r11b_mg",
+        "label": "R11: Legacy Merged PSU Bank IFSC trap detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) equals Active Bank IFSC",
+        "status": "pass",
+        "detail": "R11: Legacy Merged PSU Bank IFSC trap detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates) is Active Bank IFSC."
+      },
+      {
+        "id": "r12a_st",
+        "label": "Read Claimant KYC & Payout Mandate: payout_account_status equals ACTIVE",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate: payout_account_status is ACTIVE."
+      },
+      {
+        "id": "r12b_hl",
+        "label": "Read Claimant KYC & Payout Mandate: payout_account_holder is the same name as Read Claimant KYC & Payout Mandate: claimant_name",
+        "status": "pass",
+        "detail": "Read Claimant KYC & Payout Mandate: payout_account_holder (Usha Sinha) and Read Claimant KYC & Payout Mandate: claimant_name (Usha Sinha) are the same name: 100% alike, at least 80%."
+      },
+      {
+        "id": "risk_gr",
+        "label": "Escalation Tier (RBI 2025 High-Value Legal / Fraud Gate) does not equal Legal Escalation",
+        "status": "pass",
+        "detail": "Escalation Tier (RBI 2025 High-Value Legal / Fraud Gate) is Standard / Maker."
+      },
+      {
+        "id": "act_slp",
+        "label": "Citizen & Clerk Action Guidance (0-Credit Deterministic Slip): worked out",
+        "status": "pass",
+        "detail": "Citizen & Clerk Action Guidance (0-Credit Deterministic Slip) was read: ACTION: Patram Abstention — Blurred or Stamp-Occluded Field Requires Maker Verification Against Original."
+      }
+    ],
+    "figures": [
+      {
+        "label": "R04: RBI 2025 Threshold & Statutory Route (<=15L Commercial / <=5L Cooperative)",
+        "value": "LIC Claim Route"
+      },
+      {
+        "label": "R05/R06: 10-Yr RBI DEAF / IRDAI SCWF & 36-Month EPFO Inoperative Clock",
+        "value": "Active / Within Window"
+      },
+      {
+        "label": "R07-Tier2: Exact Registered Nominee vs Claimant KYC match (flags honorific drift)",
+        "value": "OK"
+      },
+      {
+        "label": "R10: Multi-Heir Co-Heir NOC completeness check",
+        "value": "OK"
+      },
+      {
+        "label": "R11: Legacy Merged PSU Bank IFSC trap detector (Syndicate/OBC/Allahabad/Corp/Andhra/Vijaya/Dena/SBI Associates)",
+        "value": "Active Bank IFSC"
+      },
+      {
+        "label": "Escalation Tier (RBI 2025 High-Value Legal / Fraud Gate)",
+        "value": "Standard / Maker"
+      },
+      {
+        "label": "Citizen & Clerk Action Guidance (0-Credit Deterministic Slip)",
+        "value": "ACTION: Patram Abstention — Blurred or Stamp-Occluded Field Requires Maker Verification Against Original"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim Dossier (3-4 pages)",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Read Asset Proof (Bank / LIC / EPFO)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "asset_type": "LIC",
+        "bank_category": null,
+        "institution_name": "Life Insurance Corporation of India",
+        "holder_name": "Birendra Prasad Sinha",
+        "holder_dob": "06/02/1953",
+        "asset_id_number": null,
+        "open_date": "15/09/2008",
+        "last_txn_date": "15/09/2023",
+        "claim_amount": null,
+        "nominee_status": "REGISTERED",
+        "nominee_name": "Usha Sinha",
+        "asset_blurred": true
+      },
+      "text": "{\"asset_type\": \"LIC\", \"bank_category\": null, \"institution_name\": \"Life Insurance Corporation of India\", \"holder_name\": \"Birendra Prasad Sinha\", \"holder_dob\": \"06/02/1953\", \"asset_id_number\": null, \"open_date\": \"15/09/2008\", \"last_txn_date\": \"15/09/2023\", \"claim_amount\": null, \"nominee_status\": \"REGISTERED\", \"nominee_name\": \"Usha Sinha\", \"asset_blurred\": true}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Read Death Cert & Legal Heir / Succession Docs",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_valid_death_cert": true,
+        "deceased_name": "Birendra Prasad Sinha",
+        "deceased_dob": "06/02/1953",
+        "date_of_death": "10/08/2026",
+        "death_cert_issue_date": "20/08/2026",
+        "municipal_stamp_present": true,
+        "death_cert_occluded": false,
+        "has_legal_heir_cert": false,
+        "co_heir_noc_signed_count": 0,
+        "has_succession_cert": false,
+        "has_guardianship_cert": false,
+        "has_wrong_doc": false,
+        "surviving_heirs": []
+      },
+      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Birendra Prasad Sinha\",\n  \"deceased_dob\": \"06/02/1953\",\n  \"date_of_death\": \"10/08/2026\",\n  \"death_cert_issue_date\": \"20/08/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```\nnull",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e3",
+      "title": "Read Claimant KYC & Payout Mandate",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "claimant_name": "Usha Sinha",
+        "claimant_relation": "Wife (Registered Nominee)",
+        "claimant_dob": "14/04/1958",
+        "payout_bank_name": "State Bank of India",
+        "payout_account_holder": "Usha Sinha",
+        "payout_ifsc": "SBIN0003491",
+        "payout_account_status": "ACTIVE",
+        "claimant_signed": true
+      },
+      "text": "```json\n{\n  \"claimant_name\": \"Usha Sinha\",\n  \"claimant_relation\": \"Wife (Registered Nominee)\",\n  \"claimant_dob\": \"14/04/1958\",\n  \"payout_bank_name\": \"State Bank of India\",\n  \"payout_account_holder\": \"Usha Sinha\",\n  \"payout_ifsc\": \"SBIN0003491\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "PramaanSetu 12-Rule Regulatory & Clerk Checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "statutory_route": "LIC Claim Route",
+        "dormancy_status": "Active / Within Window",
+        "nominee_name_check": "OK",
+        "co_heir_noc_status": "OK",
+        "merged_ifsc_check": "Active Bank IFSC",
+        "escalation_tier": "Standard / Maker",
+        "citizen_action_guidance": "ACTION: Patram Abstention — Blurred or Stamp-Occluded Field Requires Maker Verification Against Original"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Maker — Branch / CSC Claim Clerk",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "Legal & Fraud Escalation Checker",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}
