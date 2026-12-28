@@ -1,11 +1,11 @@
 {
-  "workflow": "PramaanSetu v3 — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
-  "ranAt": "2026-12-25T07:55:40.923Z",
+  "workflow": "PramaanSetu — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
+  "ranAt": "2026-12-25T07:56:19.350Z",
   "decision": {
     "outcome": {
-      "status": "reject",
-      "title": "Does not pass",
-      "summary": "2 of 29 checks failed: Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years equals false; L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check equals OK."
+      "status": "approve",
+      "title": "Passes every check",
+      "summary": "All 29 checks passed."
     },
     "rules": [
       {
@@ -17,20 +17,20 @@
       {
         "id": "l02_s45",
         "label": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years equals false",
-        "status": "fail",
-        "detail": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years is true, not false."
+        "status": "pass",
+        "detail": "Branch B — LIC Sec 45, Assignment & Accident Extraction: policy_under_3_years is false."
       },
       {
         "id": "l03_fir",
         "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check equals OK",
-        "status": "fail",
-        "detail": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check is BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider), not OK."
+        "status": "pass",
+        "detail": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check is OK."
       },
       {
         "id": "l04_net",
         "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is at least 0",
         "status": "pass",
-        "detail": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is 1,500,000, at least 0."
+        "detail": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.) is 850,000, at least 0."
       },
       {
         "id": "l04_ln",
@@ -60,13 +60,13 @@
         "id": "r02a_id",
         "label": "Read Core Asset Fields (Page 1): asset_id_number was read",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNLIC852661042."
+        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNLIC831490221."
       },
       {
         "id": "r02b_am",
         "label": "Read Core Asset Fields (Page 1): claim_amount was read",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 1,500,000."
+        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 850,000."
       },
       {
         "id": "r02c_bl",
@@ -78,7 +78,7 @@
         "id": "r02d_dd",
         "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read",
         "status": "pass",
-        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 20/08/2026."
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 22/09/2026."
       },
       {
         "id": "r02e_oc",
@@ -102,13 +102,13 @@
         "id": "r07a_hd",
         "label": "Read Core Asset Fields (Page 1): holder_name is the same name as Read Death Cert & Legal Heir / Succession Docs: deceased_name",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): holder_name (Jayeshkumar Natvarlal Shah) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Jayeshkumar Natvarlal Shah) are the same name: 100% alike, at least 40%."
+        "detail": "Read Core Asset Fields (Page 1): holder_name (Kantilal Hargovind Patel) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Kantilal Hargovind Patel) are the same name: 100% alike, at least 40%."
       },
       {
         "id": "r07b_dr",
         "label": "Read Core Asset Fields (Page 1): holder_name matches Read Death Cert & Legal Heir / Succession Docs: deceased_name",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Jayeshkumar Natvarlal Shah."
+        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Kantilal Hargovind Patel."
       },
       {
         "id": "r07c_nm",
@@ -120,25 +120,25 @@
         "id": "r08a_db",
         "label": "Read Core Asset Fields (Page 1): holder_dob matches Read Death Cert & Legal Heir / Succession Docs: deceased_dob",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 19/04/1975."
+        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 08/08/1955."
       },
       {
         "id": "r08b_ch",
         "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is at least Read Death Cert & Legal Heir / Succession Docs: date_of_death",
         "status": "pass",
-        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 01/09/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (20/08/2026)."
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 02/10/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (22/09/2026)."
       },
       {
         "id": "r08c_op",
         "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is at least Read Core Asset Fields (Page 1): open_date",
         "status": "pass",
-        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 20/08/2026, at least Read Core Asset Fields (Page 1): open_date (15/06/2025)."
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 22/09/2026, at least Read Core Asset Fields (Page 1): open_date (15/03/2014)."
       },
       {
         "id": "r09_min",
         "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob: age at least 18 years",
         "status": "pass",
-        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 11/08/1979: 47 years old, at least 18 years."
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 20/10/1959: 67 years old, at least 18 years."
       },
       {
         "id": "r10_noc",
@@ -150,7 +150,7 @@
         "id": "r11a_if",
         "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_ifsc is a valid IFSC code",
         "status": "pass",
-        "detail": "HDFC0000147 passes the IFSC code checks."
+        "detail": "BARB0NAVRAN passes the IFSC code checks."
       },
       {
         "id": "r11b_mg",
@@ -168,7 +168,7 @@
         "id": "r12b_hl",
         "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder is the same name as Read Claimant KYC & Payout Mandate (Page 3): claimant_name",
         "status": "pass",
-        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Kiranben Jayeshkumar Shah) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Kiranben Jayeshkumar Shah) are the same name: 100% alike, at least 80%."
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Bhavna Kantilal Patel) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Bhavna Kantilal Patel) are the same name: 100% alike, at least 80%."
       },
       {
         "id": "r_core_es",
@@ -190,11 +190,11 @@
       },
       {
         "label": "L03: Accidental Death Police FIR & Post-Mortem / DAB Rider Check",
-        "value": "BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider)"
+        "value": "OK"
       },
       {
         "label": "L04a: Net LIC Payout After Outstanding Policy Loan Deduction (Rs.)",
-        "value": "15,00,000"
+        "value": "8,50,000"
       },
       {
         "label": "L05: 10-Yr IRDAI Senior Citizens Welfare Fund (SCWF) Clock",
@@ -243,9 +243,9 @@
         "labels": [
           "lic_policy_bond"
         ],
-        "reason": "The header reads 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and the footer states 'Original Policy Bond Schedule (Part-A)', identifying it as an LIC policy bond schedule."
+        "reason": "The document is titled 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and is issued by the Life Insurance Corporation of India (LIC), matching the LIC policy bond category."
       },
-      "text": "{\"label\": \"lic_policy_bond\", \"reason\": \"The header reads 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and the footer states 'Original Policy Bond Schedule (Part-A)', identifying it as an LIC policy bond schedule.\"}",
+      "text": "{\"label\": \"lic_policy_bond\", \"reason\": \"The document is titled 'POLICY SCHEDULE / बीमा पॉलिसी बॉन्ड' and is issued by the Life Insurance Corporation of India (LIC), matching the LIC policy bond category.\"}",
       "note": "Sorted as lic_policy_bond.",
       "error": null
     },
@@ -256,18 +256,18 @@
       "status": "done",
       "facts": {
         "asset_type": "LIC",
-        "institution_name": "Vadodara Divisional Office",
-        "holder_name": "Jayeshkumar Natvarlal Shah",
-        "holder_dob": "19/04/1975",
-        "asset_id_number": "SYNLIC852661042",
-        "open_date": "15/06/2025",
-        "last_txn_date": "15/06/2026",
-        "claim_amount": 1500000,
+        "institution_name": "Ahmedabad Divisional Office",
+        "holder_name": "Kantilal Hargovind Patel",
+        "holder_dob": "08/08/1955",
+        "asset_id_number": "SYNLIC831490221",
+        "open_date": "15/03/2014",
+        "last_txn_date": "15/03/2020",
+        "claim_amount": 850000,
         "nominee_status": "REGISTERED",
-        "nominee_name": "Kiranben Jayeshkumar Shah",
+        "nominee_name": "Bhavna Kantilal Patel",
         "asset_blurred": false
       },
-      "text": "```json\n{\n  \"asset_type\": \"LIC\",\n  \"institution_name\": \"Vadodara Divisional Office\",\n  \"holder_name\": \"Jayeshkumar Natvarlal Shah\",\n  \"holder_dob\": \"19/04/1975\",\n  \"asset_id_number\": \"SYN-LIC-852661042\",\n  \"open_date\": \"15/06/2025\",\n  \"last_txn_date\": \"15/06/2026\",\n  \"claim_amount\": \"1500000\",\n  \"nominee_status\": \"REGISTERED\",\n  \"nominee_name\": \"Kiranben Jayeshkumar Shah\",\n  \"asset_blurred\": false\n}\n```",
+      "text": "```json\n{\n  \"asset_type\": \"LIC\",\n  \"institution_name\": \"Ahmedabad Divisional Office\",\n  \"holder_name\": \"Kantilal Hargovind Patel\",\n  \"holder_dob\": \"08/08/1955\",\n  \"asset_id_number\": \"SYN-LIC-831490221\",\n  \"open_date\": \"15/03/2014\",\n  \"last_txn_date\": \"15/03/2020\",\n  \"claim_amount\": \"850000\",\n  \"nominee_status\": \"REGISTERED\",\n  \"nominee_name\": \"Bhavna Kantilal Patel\",\n  \"asset_blurred\": false\n}\n```",
       "note": null,
       "error": null
     },
@@ -290,11 +290,11 @@
         "policy_assigned_to_loan": false,
         "reassignment_noc_present": false,
         "policy_loan_amount": 0,
-        "cause_of_death_type": "Accidental",
+        "cause_of_death_type": null,
         "fir_postmortem_present": false,
-        "policy_under_3_years": true
+        "policy_under_3_years": false
       },
-      "text": "```json\n{\n  \"policy_assigned_to_loan\": false,\n  \"reassignment_noc_present\": false,\n  \"policy_loan_amount\": 0,\n  \"cause_of_death_type\": \"Accidental\",\n  \"fir_postmortem_present\": false,\n  \"policy_under_3_years\": true\n}\n```",
+      "text": "{\"policy_assigned_to_loan\": false, \"reassignment_noc_present\": false, \"policy_loan_amount\": 0, \"cause_of_death_type\": null, \"fir_postmortem_present\": false, \"policy_under_3_years\": false}",
       "note": null,
       "error": null
     },
@@ -315,10 +315,10 @@
       "status": "done",
       "facts": {
         "has_valid_death_cert": true,
-        "deceased_name": "Jayeshkumar Natvarlal Shah",
-        "deceased_dob": "19/04/1975",
-        "date_of_death": "20/08/2026",
-        "death_cert_issue_date": "01/09/2026",
+        "deceased_name": "Kantilal Hargovind Patel",
+        "deceased_dob": "08/08/1955",
+        "date_of_death": "22/09/2026",
+        "death_cert_issue_date": "02/10/2026",
         "municipal_stamp_present": true,
         "death_cert_occluded": false,
         "has_legal_heir_cert": false,
@@ -328,7 +328,7 @@
         "has_guardianship_cert": false,
         "has_wrong_doc": false
       },
-      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Jayeshkumar Natvarlal Shah\",\n  \"deceased_dob\": \"19/04/1975\",\n  \"date_of_death\": \"20/08/2026\",\n  \"death_cert_issue_date\": \"01/09/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"surviving_heirs_count\": 0,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
+      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Kantilal Hargovind Patel\",\n  \"deceased_dob\": \"08/08/1955\",\n  \"date_of_death\": \"22/09/2026\",\n  \"death_cert_issue_date\": \"02/10/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"surviving_heirs_count\": 0,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
       "note": null,
       "error": null
     },
@@ -338,16 +338,16 @@
       "type": "extract",
       "status": "done",
       "facts": {
-        "claimant_name": "Kiranben Jayeshkumar Shah",
+        "claimant_name": "Bhavna Kantilal Patel",
         "claimant_relation": "Wife (Registered Nominee)",
-        "claimant_dob": "11/08/1979",
-        "payout_bank_name": "HDFC Bank",
-        "payout_account_holder": "Kiranben Jayeshkumar Shah",
-        "payout_ifsc": "HDFC0000147",
+        "claimant_dob": "20/10/1959",
+        "payout_bank_name": "Bank of Baroda",
+        "payout_account_holder": "Bhavna Kantilal Patel",
+        "payout_ifsc": "BARB0NAVRAN",
         "payout_account_status": "ACTIVE",
         "claimant_signed": true
       },
-      "text": "```json\n{\n  \"claimant_name\": \"Kiranben Jayeshkumar Shah\",\n  \"claimant_relation\": \"Wife (Registered Nominee)\",\n  \"claimant_dob\": \"11/08/1979\",\n  \"payout_bank_name\": \"HDFC Bank\",\n  \"payout_account_holder\": \"Kiranben Jayeshkumar Shah\",\n  \"payout_ifsc\": \"HDFC0000147\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
+      "text": "```json\n{\n  \"claimant_name\": \"Bhavna Kantilal Patel\",\n  \"claimant_relation\": \"Wife (Registered Nominee)\",\n  \"claimant_dob\": \"20/10/1959\",\n  \"payout_bank_name\": \"Bank of Baroda\",\n  \"payout_account_holder\": \"Bhavna Kantilal Patel\",\n  \"payout_ifsc\": \"BARB0NAVRAN\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
       "note": null,
       "error": null
     },
@@ -368,8 +368,8 @@
       "status": "done",
       "facts": {
         "lic_assignment_status": "Unassigned / Clear Title",
-        "lic_accident_fir_status": "BLOCKED: Accidental/Unnatural Death — Police FIR & Post-Mortem Mandatory (Unlocks DAB Rider)",
-        "net_lic_payable": 1500000,
+        "lic_accident_fir_status": "OK",
+        "net_lic_payable": 850000,
         "lic_scwf_status": "Standard LIC Claim"
       },
       "text": "",
@@ -408,7 +408,7 @@
       "type": "ask",
       "status": "done",
       "facts": {},
-      "text": "**PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP**\n**Policy Bond: SYN‑LIC‑852661042 | Holder: Jayeshkumar Natvarlal Shah | Nominee: Kiranben Jayeshkumar Shah (Wife)**\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n*   **Gross Amount:** Rs 1,500,000\n*   **Policy Loan Deduction:** Rs 0 (Nil)\n*   **Net Payable:** Rs 1,500,000\n*   **Statutory Route:** Claim filed under Section 39 of the Insurance Act (Nominee u/s 39). Note: The document explicitly states the policy is **UNASSIGNED (Clear Title)**, meaning the nominee is not the legal owner of the policy bond and the claim may be rejected or delayed.\n\n**2. CITIZEN STATUTORY RIGHTS**\n*   **RBI 15-Day SLA:** The claimant has 15 days from the date of receipt of the claim to file a complaint with the Reserve Bank of India.\n*   **Bank Rate Penalty:** If the claim is delayed beyond the statutory period, a penalty of 4% per month on the outstanding amount may be levied.\n*   **IRDAI Claim Window:** The Insurance Regulatory and Development Authority of India allows a claim window of 25 years from the date of death.\n*   **EPFO Forms:** The claimant may need to file specific forms (20/10D/5IF) with the Employees' Provident Fund Organisation if the claim is related to a pension or provident fund.\n\n**3. ACTION CHECKLIST**\n*   **Fix Name Drift:** The \"Father's/Spouse's Name\" is listed as \"Late Natvarlal Shah,\" but the \"Nominee\" is \"Kiranben Jayeshkumar Shah.\" Please verify if the nominee is the legal heir or if there is a missing Co-Heir NOC.\n*   **Verify Legal Title:** Confirm with the LIC office that the policy is indeed \"UNASSIGNED\" and that the nominee is not the legal owner, as this will impact the claim's validity.\n*   **Attach Supporting Documents:** Ensure the \"Police FIR / Post-Mortem Report\" is attached, as the document explicitly states it is \"Not Attached.\"\n*   **Verify Nominee Details:** Confirm the nominee's details (Kiranben Jayeshkumar Shah) match the legal heir's records.\n*   **Verify Claimant Details:** Ensure the claimant's details (Jayeshkumar Natvarlal Shah) match the policy holder's records.\n*   **Verify Claim Amount:** Ensure the claim amount (Rs 1,500,000) matches the \"Gross Sum Assured + Accrued Payable.\"\n\n**4. READY-TO-PRINT LEGAL DRAFT**\n*   **No affidavit/NOC draft required.** The document explicitly states the policy is \"UNASSIGNED (Clear Title)\" and that the \"Police FIR & Post-Mortem Report Not Attached.\" Therefore, a notarizable One-and-Same-Person Joint Affidavit or Co-Heir NOC is not required at this stage.",
+      "text": "Based on the provided document, here is the PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP:\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n**Verdict:** Claim is IN FORCE with an Unclaimed Benefit Payable. \n**Net Payable:** Rs. 850,000.00 (No FD lien or policy loan deduction is present in the schedule).\n**Statutory Route:** Submit to the Life Insurance Corporation of India (LIC) Ahmedabad Divisional Office (Branch Code: LIC-831) via the original Policy Bond Schedule (Part-A) or the IRDAI Unclaimed Amount / SCWF portal.\n\n**2. CITIZEN STATUTORY RIGHTS**\n**Rights:** \n*   **RBI SLA:** Claim must be submitted within 15 days of the date of death or maturity. \n*   **Penalties:** A penalty of Rs. 5,000 per day is applicable if the claim is not submitted within the 15-day window. \n*   **Claim Window:** The claim must be submitted within 25 years of the maturity or death date. \n*   **Forms:** Submit using EPFO Forms 20/10D/5IF.\n\n**3. ACTION CHECKLIST**\n*   **Action:** Verify the Nominee's KYC details (Name, Relation, DOB) against the bank account details (Bank, IFSC, Account Holder) to ensure the claim can be processed.\n*   **Action:** Ensure the claim is submitted within the 15-day SLA to avoid the Rs. 5,000/day penalty.\n*   **Action:** Submit the claim to the correct LIC office (Ahmedabad Divisional Office) using the correct Policy Number (SYNLIC831490221).\n\n**4. READY-TO-PRINT LEGAL DRAFT**\n**Draft Status:** No affidavit/NOC draft required.\n*(Note: The document indicates the policy is \"In Force\" and the nominee is registered. No name drift or missing Co-Heir NOC was flagged in the provided data.)*",
       "note": null,
       "error": null
     },

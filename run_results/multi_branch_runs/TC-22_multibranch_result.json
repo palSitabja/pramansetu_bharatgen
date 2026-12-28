@@ -1,18 +1,18 @@
 {
-  "workflow": "PramaanSetu v3 — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
-  "ranAt": "2026-12-25T07:53:41.650Z",
+  "workflow": "PramaanSetu — Multi-Branch Unclaimed Wealth & Legal-Heir Auditor",
+  "ranAt": "2026-12-25T07:55:13.590Z",
   "decision": {
     "outcome": {
-      "status": "approve",
-      "title": "Passes every check",
-      "summary": "All 29 checks passed."
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "2 of 29 checks are marked for human review: Branch A — Bank Rules & Lien Extraction: has_lien_or_od equals false; Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker equals false."
     },
     "rules": [
       {
         "id": "b01_rbi",
         "label": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop) does not equal Succession Cert Mandatory",
         "status": "pass",
-        "detail": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop) is RBI 2025 Simplified <=15L/5L (No Succession Cert, 15-Day SLA)."
+        "detail": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop) is RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)."
       },
       {
         "id": "b01_lh",
@@ -24,19 +24,19 @@
         "id": "b02_net",
         "label": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.) is at least 0",
         "status": "pass",
-        "detail": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.) is 1,150,000, at least 0."
+        "detail": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.) is 850,000, at least 0."
       },
       {
         "id": "b02_ln",
         "label": "Branch A — Bank Rules & Lien Extraction: has_lien_or_od equals false",
-        "status": "pass",
-        "detail": "Branch A — Bank Rules & Lien Extraction: has_lien_or_od is false."
+        "status": "flag",
+        "detail": "Branch A — Bank Rules & Lien Extraction: has_lien_or_od is true, not false."
       },
       {
         "id": "b03_lkr",
         "label": "Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker equals false",
-        "status": "pass",
-        "detail": "Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker is false."
+        "status": "flag",
+        "detail": "Branch A — Bank Rules & Lien Extraction: has_safe_deposit_locker is true, not false."
       },
       {
         "id": "b04_df",
@@ -60,13 +60,13 @@
         "id": "r02a_id",
         "label": "Read Core Asset Fields (Page 1): asset_id_number was read",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNCNRB184200918."
+        "detail": "Read Core Asset Fields (Page 1): asset_id_number was read: SYNMAHB00430077."
       },
       {
         "id": "r02b_am",
         "label": "Read Core Asset Fields (Page 1): claim_amount was read",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 1,150,000."
+        "detail": "Read Core Asset Fields (Page 1): claim_amount was read: 1,200,000."
       },
       {
         "id": "r02c_bl",
@@ -78,7 +78,7 @@
         "id": "r02d_dd",
         "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read",
         "status": "pass",
-        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 15/06/2026."
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death was read: 05/11/2026."
       },
       {
         "id": "r02e_oc",
@@ -102,13 +102,13 @@
         "id": "r07a_hd",
         "label": "Read Core Asset Fields (Page 1): holder_name is the same name as Read Death Cert & Legal Heir / Succession Docs: deceased_name",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): holder_name (Venkateswara Rao Kodali) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Venkateswara Rao Kodali) are the same name: 100% alike, at least 40%."
+        "detail": "Read Core Asset Fields (Page 1): holder_name (Madhukar Ganesh Joshi) and Read Death Cert & Legal Heir / Succession Docs: deceased_name (Madhukar Ganesh Joshi) are the same name: 100% alike, at least 40%."
       },
       {
         "id": "r07b_dr",
         "label": "Read Core Asset Fields (Page 1): holder_name matches Read Death Cert & Legal Heir / Succession Docs: deceased_name",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Venkateswara Rao Kodali."
+        "detail": "Read Core Asset Fields (Page 1): holder_name and Read Death Cert & Legal Heir / Succession Docs: deceased_name agree: Madhukar Ganesh Joshi."
       },
       {
         "id": "r07c_nm",
@@ -120,25 +120,25 @@
         "id": "r08a_db",
         "label": "Read Core Asset Fields (Page 1): holder_dob matches Read Death Cert & Legal Heir / Succession Docs: deceased_dob",
         "status": "pass",
-        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 21/07/1949."
+        "detail": "Read Core Asset Fields (Page 1): holder_dob and Read Death Cert & Legal Heir / Succession Docs: deceased_dob agree: 08/09/1948."
       },
       {
         "id": "r08b_ch",
         "label": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is at least Read Death Cert & Legal Heir / Succession Docs: date_of_death",
         "status": "pass",
-        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 25/06/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (15/06/2026)."
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: death_cert_issue_date is 14/11/2026, at least Read Death Cert & Legal Heir / Succession Docs: date_of_death (05/11/2026)."
       },
       {
         "id": "r08c_op",
         "label": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is at least Read Core Asset Fields (Page 1): open_date",
         "status": "pass",
-        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 15/06/2026, at least Read Core Asset Fields (Page 1): open_date (11/03/2010)."
+        "detail": "Read Death Cert & Legal Heir / Succession Docs: date_of_death is 05/11/2026, at least Read Core Asset Fields (Page 1): open_date (15/07/2014)."
       },
       {
         "id": "r09_min",
         "label": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob: age at least 18 years",
         "status": "pass",
-        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 18/11/1976: 50 years old, at least 18 years."
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): claimant_dob is 12/04/1954: 72 years old, at least 18 years."
       },
       {
         "id": "r10_noc",
@@ -150,7 +150,7 @@
         "id": "r11a_if",
         "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_ifsc is a valid IFSC code",
         "status": "pass",
-        "detail": "HDFC0000521 passes the IFSC code checks."
+        "detail": "MAHB0000043 passes the IFSC code checks."
       },
       {
         "id": "r11b_mg",
@@ -168,7 +168,7 @@
         "id": "r12b_hl",
         "label": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder is the same name as Read Claimant KYC & Payout Mandate (Page 3): claimant_name",
         "status": "pass",
-        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Lakshmi Narayana Kodali) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Lakshmi Narayana Kodali) are the same name: 100% alike, at least 80%."
+        "detail": "Read Claimant KYC & Payout Mandate (Page 3): payout_account_holder (Anjali Madhukar Joshi) and Read Claimant KYC & Payout Mandate (Page 3): claimant_name (Anjali Madhukar Joshi) are the same name: 100% alike, at least 80%."
       },
       {
         "id": "r_core_es",
@@ -186,11 +186,11 @@
     "figures": [
       {
         "label": "B01: RBI 2025 Statutory Route (E/S Survivorship, Nominee, <=15L Comm / <=5L Coop)",
-        "value": "RBI 2025 Simplified <=15L/5L (No Succession Cert, 15-Day SLA)"
+        "value": "RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)"
       },
       {
         "label": "B02a: Net Bank Payable After Active Lien / OD Deduction (Rs.)",
-        "value": "11,50,000"
+        "value": "8,50,000"
       },
       {
         "label": "B04: 10-Yr RBI DEA Fund (DEAF) Dormancy Route",
@@ -239,9 +239,9 @@
         "labels": [
           "bank_passbook"
         ],
-        "reason": "The header identifies it as a 'SAVINGS ACCOUNT PASSBOOK' for Canara Bank, matching the bank_passbook category."
+        "reason": "The header identifies it as a Savings Account Passbook from Bank of Maharashtra, and the footer explicitly labels it a 'Bank Passbook'."
       },
-      "text": "{\"label\": \"bank_passbook\", \"reason\": \"The header identifies it as a 'SAVINGS ACCOUNT PASSBOOK' for Canara Bank, matching the bank_passbook category.\"}",
+      "text": "{\"label\": \"bank_passbook\", \"reason\": \"The header identifies it as a Savings Account Passbook from Bank of Maharashtra, and the footer explicitly labels it a 'Bank Passbook'.\"}",
       "note": "Sorted as bank_passbook.",
       "error": null
     },
@@ -252,18 +252,18 @@
       "status": "done",
       "facts": {
         "asset_type": "BANK",
-        "institution_name": "Canara Bank",
-        "holder_name": "Venkateswara Rao Kodali",
-        "holder_dob": "21/07/1949",
-        "asset_id_number": "SYNCNRB184200918",
-        "open_date": "11/03/2010",
-        "last_txn_date": "05/01/2023",
-        "claim_amount": 1150000,
-        "nominee_status": "BLANK",
-        "nominee_name": null,
+        "institution_name": "Bank of Maharashtra",
+        "holder_name": "Madhukar Ganesh Joshi",
+        "holder_dob": "08/09/1948",
+        "asset_id_number": "SYNMAHB00430077",
+        "open_date": "15/07/2014",
+        "last_txn_date": "20/03/2025",
+        "claim_amount": 1200000,
+        "nominee_status": "REGISTERED",
+        "nominee_name": "Anjali Madhukar Joshi",
         "asset_blurred": false
       },
-      "text": "```json\n{\n  \"asset_type\": \"BANK\",\n  \"institution_name\": \"Canara Bank\",\n  \"holder_name\": \"Venkateswara Rao Kodali\",\n  \"holder_dob\": \"21/07/1949\",\n  \"asset_id_number\": \"SYN-CNRB-184200918\",\n  \"open_date\": \"11/03/2010\",\n  \"last_txn_date\": \"05/01/2023\",\n  \"claim_amount\": 1150000,\n  \"nominee_status\": \"BLANK\",\n  \"nominee_name\": null,\n  \"asset_blurred\": false\n}\n```",
+      "text": "```json\n{\n  \"asset_type\": \"BANK\",\n  \"institution_name\": \"Bank of Maharashtra\",\n  \"holder_name\": \"Madhukar Ganesh Joshi\",\n  \"holder_dob\": \"08/09/1948\",\n  \"asset_id_number\": \"SYN-MAHB-00430077\",\n  \"open_date\": \"15/07/2014\",\n  \"last_txn_date\": \"20/03/2025\",\n  \"claim_amount\": \"1200000\",\n  \"nominee_status\": \"REGISTERED\",\n  \"nominee_name\": \"Anjali Madhukar Joshi\",\n  \"asset_blurred\": false\n}\n```",
       "note": null,
       "error": null
     },
@@ -276,11 +276,11 @@
         "bank_category": "Commercial",
         "mode_of_operation": "Single",
         "joint_holder_name": null,
-        "has_lien_or_od": false,
-        "lien_amount": 0,
-        "has_safe_deposit_locker": false
+        "has_lien_or_od": true,
+        "lien_amount": 350000,
+        "has_safe_deposit_locker": true
       },
-      "text": "```json\n{\n  \"bank_category\": \"Commercial\",\n  \"mode_of_operation\": \"Single\",\n  \"joint_holder_name\": null,\n  \"has_lien_or_od\": false,\n  \"lien_amount\": 0,\n  \"has_safe_deposit_locker\": false\n}\n```",
+      "text": "```json\n{\n  \"bank_category\": \"Commercial\",\n  \"mode_of_operation\": \"Single\",\n  \"joint_holder_name\": \"\",\n  \"has_lien_or_od\": true,\n  \"lien_amount\": 350000,\n  \"has_safe_deposit_locker\": true\n}\n```",
       "note": null,
       "error": null
     },
@@ -311,20 +311,20 @@
       "status": "done",
       "facts": {
         "has_valid_death_cert": true,
-        "deceased_name": "Venkateswara Rao Kodali",
-        "deceased_dob": "21/07/1949",
-        "date_of_death": "15/06/2026",
-        "death_cert_issue_date": "25/06/2026",
+        "deceased_name": "Madhukar Ganesh Joshi",
+        "deceased_dob": "08/09/1948",
+        "date_of_death": "05/11/2026",
+        "death_cert_issue_date": "14/11/2026",
         "municipal_stamp_present": true,
         "death_cert_occluded": false,
-        "has_legal_heir_cert": true,
-        "surviving_heirs_count": 2,
-        "co_heir_noc_signed_count": 1,
+        "has_legal_heir_cert": false,
+        "surviving_heirs_count": 0,
+        "co_heir_noc_signed_count": 0,
         "has_succession_cert": false,
         "has_guardianship_cert": false,
         "has_wrong_doc": false
       },
-      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Venkateswara Rao Kodali\",\n  \"deceased_dob\": \"21/07/1949\",\n  \"date_of_death\": \"15/06/2026\",\n  \"death_cert_issue_date\": \"25/06/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": true,\n  \"surviving_heirs_count\": 2,\n  \"co_heir_noc_signed_count\": 1,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
+      "text": "```json\n{\n  \"has_valid_death_cert\": true,\n  \"deceased_name\": \"Madhukar Ganesh Joshi\",\n  \"deceased_dob\": \"08/09/1948\",\n  \"date_of_death\": \"05/11/2026\",\n  \"death_cert_issue_date\": \"14/11/2026\",\n  \"municipal_stamp_present\": true,\n  \"death_cert_occluded\": false,\n  \"has_legal_heir_cert\": false,\n  \"surviving_heirs_count\": 0,\n  \"co_heir_noc_signed_count\": 0,\n  \"has_succession_cert\": false,\n  \"has_guardianship_cert\": false,\n  \"has_wrong_doc\": false\n}\n```",
       "note": null,
       "error": null
     },
@@ -334,16 +334,16 @@
       "type": "extract",
       "status": "done",
       "facts": {
-        "claimant_name": "Lakshmi Narayana Kodali",
-        "claimant_relation": "Son (Class-I Legal Heir)",
-        "claimant_dob": "18/11/1976",
-        "payout_bank_name": "HDFC Bank",
-        "payout_account_holder": "Lakshmi Narayana Kodali",
-        "payout_ifsc": "HDFC0000521",
+        "claimant_name": "Anjali Madhukar Joshi",
+        "claimant_relation": "Wife (Registered Nominee)",
+        "claimant_dob": "12/04/1954",
+        "payout_bank_name": "Bank of Maharashtra",
+        "payout_account_holder": "Anjali Madhukar Joshi",
+        "payout_ifsc": "MAHB0000043",
         "payout_account_status": "ACTIVE",
         "claimant_signed": true
       },
-      "text": "```json\n{\n  \"claimant_name\": \"Lakshmi Narayana Kodali\",\n  \"claimant_relation\": \"Son (Class-I Legal Heir)\",\n  \"claimant_dob\": \"18/11/1976\",\n  \"payout_bank_name\": \"HDFC Bank\",\n  \"payout_account_holder\": \"Lakshmi Narayana Kodali\",\n  \"payout_ifsc\": \"HDFC0000521\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
+      "text": "```json\n{\n  \"claimant_name\": \"Anjali Madhukar Joshi\",\n  \"claimant_relation\": \"Wife (Registered Nominee)\",\n  \"claimant_dob\": \"12/04/1954\",\n  \"payout_bank_name\": \"Bank of Maharashtra\",\n  \"payout_account_holder\": \"Anjali Madhukar Joshi\",\n  \"payout_ifsc\": \"MAHB0000043\",\n  \"payout_account_status\": \"ACTIVE\",\n  \"claimant_signed\": true\n}\n```",
       "note": null,
       "error": null
     },
@@ -353,8 +353,8 @@
       "type": "check",
       "status": "done",
       "facts": {
-        "bank_statutory_route": "RBI 2025 Simplified <=15L/5L (No Succession Cert, 15-Day SLA)",
-        "net_bank_payable": 1150000,
+        "bank_statutory_route": "RBI 2025 Fast-Track Nominee (No Indemnity/Succession Cert, 15-Day SLA)",
+        "net_bank_payable": 850000,
         "bank_dormancy_status": "Standard Bank Deposit"
       },
       "text": "",
@@ -403,7 +403,7 @@
       "type": "ask",
       "status": "done",
       "facts": {},
-      "text": "**PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP**\n*Source: Canara Bank Savings Account Passbook (HYD‑1842) – Customer Copy, dated 18/12/2026. All figures below are taken verbatim from the document; no external data has been added.*\n\n---\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n- **Gross claim (Current Unclaimed / Closing Balance):** Rs 1,150,000\n- **FD Maturity Credit (05/01/2023):** Rs 2,50,000\n- **Net payable (Gross − FD):** **Rs 1,00,000**\n- **Lien / policy‑loan deduction:** **Nil** – no FD lien, no policy loan, no other encumbrance shown on the passbook.\n- **Statutory route:** File under the **Unclaimed Deposits Act, 1996** (RBI 2025 15‑day SLA + 4% penalty on overdue amounts; Rs 5,000/day locker penalty if applicable) and/or under **IRDAI SCWF** (25‑year claim window); **EPFO Forms 20/10D/5IF** for EPFO‑linked deposits.\n- *Note:* The passbook is a **Single** account with **no registered nominee**; the claimant is the holder (Venkateswara Rao Kodali). No guardian/next‑of‑kin affidavit is required.\n\n---\n\n**2. CITIZEN STATUTORY RIGHTS**\n- **RBI 2025 15‑day SLA:** Claim must be lodged within 15 days of the last transaction date (05/01/2026) or the amount is subject to a 4% penalty.\n- **Locker penalty:** Rs 5,000/day if the deposit is held in a locker.\n- **IRDAI SCWF:** Claim window of **25 years** from the last transaction date (05/01/2026) to file.\n- **EPFO Forms 20/10D/5IF:** Mandatory for EPFO‑linked savings deposits.\n- *Right to be paid:* The bank is legally obliged to pay the unclaimed balance within the statutory window; the claimant may also seek a **legal heir / succession** claim (see Section 4).\n\n---\n\n**3. ACTION CHECKLIST**\n- [ ] **Fix name drift:** Claimant name on the claim form must match the passbook holder exactly (**Venkateswara Rao Kodali**); do not use \"Late Subba Rao Kodali\" (father's name) or \"Lakshmi Narayana Kodali\" (not present on this document).\n- [ ] **Fix Co‑Heir NOC:** If a co‑heir is named, obtain a **signed Co‑Heir NOC**; if none, state \"No co‑heir\" on the form.\n- [ ] **Fix DOB:** Claimant DOB must be **21/07/1949** (not 18/11/1976).\n- [ ] **Fix bank & IFSC:** Payout bank = **Canara Bank**, IFSC = **CNRB0001842**; account = **SYN‑CNRB‑184200918**.\n- [ ] **Fix claimant signature:** Claimant must sign the claim form.\n- [ ] **Fix date:** Claim date must be within 15 days of 05/01/2026 (i.e., by 20/01/2026).\n- [ ] **Fix mode of operation:** Mark **Single** (not joint).\n- [ ] **Fix claimant status:** Mark **NOT REGISTERED** nominee (no nominee to add).\n- [ ] **Fix branch:** **Banjara Hills Branch, Hyderabad** (HYD‑1842).\n- [ ] **Fix document type:** Submit **Customer Copy (Passbook Front + Ledger)**.\n- [ ] **Fix verification:** Confirm the **Branch Manager** signature and the **HYD‑1842** branch seal are present.\n\n---\n\n**4. READY‑TO‑PRINT LEGAL DRAFT**\n- **No affidavit/NOC draft required.** The passbook shows a **Single** account with **no registered nominee** and **no co‑heir**, so no joint affidavit or Co‑Heir NOC is needed. If a co‑heir is later added, a **3‑line notarizable One‑and‑Same‑Person Joint Affidavit** (names, account/policy/UAN number, and date) should be pre‑filled.\n- *Draft (if a co‑heir is added):*\n  1. \"I, [Co‑Heir Name], son/daughter of [Holder Name], jointly hold the Canara Bank savings account No. [SYN‑CNRB‑184200918] (IFSC CNRB0001842) at Banjara Hills Branch, Hyderabad.\"\n  2. \"I hereby consent to the claim of [Holder Name] and agree to share the unclaimed balance as per the Unclaimed Deposits Act, 1996.\"\n  3. \"This affidavit is made on [Date] before [Notary Name], Notary Public, Hyderabad.\"\n- *If no co‑heir:* Print the claim form with the fields above completed and the **Branch Manager** signature and **HYD‑1842** seal retained.\n\n---\n\n*Disclaimer: This is a pre‑submission audit of the provided passbook only. Final claim validity depends on the bank's internal records and the Unclaimed Deposits Act, 1996. Consult a legal advisor before filing.*",
+      "text": "**PRE-SUBMISSION CLAIM AUDIT & RIGHTS SLIP**\n*Source: Bank of Maharashtra – Savings Account Passbook (Term Deposit + Safe Deposit Locker), IFSC MAHB0000043, Account No. SYN‑MAHB‑00430077, Last Customer Transaction 20/03/2025. Flagged as a synthetic test document (footer: \"100% FICTIONAL DATA · NO REAL CITIZEN PII\").*\n\n**1. VERDICT, STATUTORY ROUTE & NET PAYABLE**\n- **Gross amount:** Rs 1,200,000 (Gross Deposit / Closing Balance).\n- **Deductions:** Active Lien / Policy Loan Against FD = Rs 350,000 (RBI 2025 15‑Day Inventory SLA).\n- **Net payable:** **Rs 850,000** (1,200,000 − 350,000).\n- **Statutory route:** File under the **RBI 2025 15‑Day Inventory SLA** (claim within 15 days of last transaction date, 20/03/2025 → 05/04/2025) and, if the FD is encumbered, under the **IRDAI SCWF 25‑yr claim window**; **EPFO Forms 20/10D/5IF** for EPFO‑linked deposits. **Penalty:** Rs 5,000/day if the Safe Deposit Locker (No. LKR‑PNQ‑418) is not cleared within the SLA.\n\n**2. CITIZEN STATUTORY RIGHTS**\n- **RBI 2025 15‑Day SLA:** Claim within 15 days of last transaction (20/03/2025) to recover the Rs 350,000 lien; failure attracts a **Rs 5,000/day penalty**.\n- **IRDAI SCWF 25‑yr window:** Claim the full Rs 1,200,000 within 25 years of the account opening (15/07/2014) for the Term Deposit.\n- **EPFO Forms 20/10D/5IF:** Mandatory for EPFO‑linked deposits to claim the deposit.\n- **Right to a named claimant:** The registered nominee (Anjali Madhukar Joshi) is the statutory claimant; the claim must be made in her name.\n\n**3. ACTION CHECKLIST**\n- [ ] **Fix the name drift:** Primary holder is printed as \"Madhukar Ganesh Joshi\" but the registered nominee is \"Anjali Madhukar Joshi\" — confirm the correct claimant name and file under the nominee's name.\n- [ ] **Fix the lien:** The Rs 350,000 lien is active; obtain the lienholder's release/affidavit and file within the 15‑day SLA.\n- [ ] **Fix the locker:** The Safe Deposit Locker (No. LKR‑PNQ‑418) is linked; clear it within 15 days to avoid the Rs 5,000/day penalty.\n- [ ] **Fix the Co‑Heir NOC:** The joint‑holder field is \"N/A (Single Holder)\" — no co‑heir NOC is required; no action needed.\n- [ ] **Fix the death/legacy:** No death certificate or legal heir document is present — file within the 25‑yr SCWF window if the claim is being made on behalf of a deceased holder.\n- [ ] **Fix the signature:** The Branch Manager signature line is unsigned; obtain the manager's signature and date (22/12/2026) before submission.\n\n**4. READY-TO-PRINT LEGAL DRAFT**\n- **No affidavit/NOC draft required.** The account is a *Single* holder with no co‑heir, so no One‑and‑Same‑Person Joint Affidavit or Co‑Heir NOC is needed. (If a name drift or missing Co‑Heir NOC had been flagged, the draft below would have been pre‑filled with the exact names and account/policy/UAN number.)\n\n*Note: This is a pre‑submission audit of a synthetic test document. All figures, dates, and names are as printed; verify against the original before filing.*",
       "note": null,
       "error": null
     },
